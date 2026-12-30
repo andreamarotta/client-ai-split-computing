@@ -113,4 +113,4 @@ the paper is trace-driven and does not use it.
 
 The source code (`.py` and `.sh` files) is released under the MIT License, see `LICENSE`. The measurements, the outputs
 of the analysis, the tables, and the figures (`.json`, `.txt`, `.tex`, and `.pdf` files) are released under the Creative
-Commons Attribution 4.0 International License, see `LICENSE-DATA.md`. If you use this material, please cite the paper.
+Commons Attribution 4.0 International License, see `DATA-CC-BY-4.0.md`. If you use this material, please cite the paper.
