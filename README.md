@@ -108,3 +108,9 @@ and speech recognition uses LibriSpeech; `tools/prep_imagenette.py`, the `tools/
 `tools/orch_proto.py` and `tools/orch_run.py` are a reference implementation of the placement agents and of the
 orchestrator. It passes its self-test with stub components (`python tools/orch_run.py --selftest`); the evaluation in
 the paper is trace-driven and does not use it.
+
+## License
+
+The source code (`.py` and `.sh` files) is released under the MIT License, see `LICENSE`. The measurements, the outputs
+of the analysis, the tables, and the figures (`.json`, `.txt`, `.tex`, and `.pdf` files) are released under the Creative
+Commons Attribution 4.0 International License, see `LICENSE-DATA.md`. If you use this material, please cite the paper.
