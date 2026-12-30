@@ -1,0 +1,104 @@
+1) validation on the measured C rounds (codec energy projected from the fp32 window of the same session)
+  Celeron N5105     native: median 2 % p90 5 %  20M: median 7 % p90 17 %  5M: median 2 % p90 7 %  1M: median 3 % p90 12 %
+  Jetson Orin Nano  native: median 6 % p90 27 %  20M: median 7 % p90 28 %  5M: median 2 % p90 8 %  1M: median 1 % p90 2 %
+
+2) projection on all pairs: best offloaded split with fp32 vs with the best codec per cut; local; decision
+srv  client            model  band   |   fp32 J split         |  codec J split         codec | local J | decision
+rtx4090 Celeron N5105     r50    native |     0.68 cut0          |     0.68 cut0          fp32  |    1.81 | OFF
+rtx4090 Celeron N5105     r50    20M    |     8.66 cut6_gap      |     3.66 cut1_maxpool  int8z |    1.81 | loc
+rtx4090 Celeron N5105     r50    5M     |     9.11 cut6_gap      |     8.63 cut6_gap      int8z |    1.81 | loc
+rtx4090 Celeron N5105     r50    1M     |     9.17 cut6_gap      |     7.27 cut6_gap      int8z |    1.81 | loc
+rtx4090 Celeron N5105     vgg    native |     0.79 cut0          |     0.79 cut0          fp32  |    8.82 | OFF
+rtx4090 Celeron N5105     vgg    20M    |    13.42 cut0          |    13.42 cut0          fp32  |    8.82 | loc
+rtx4090 Celeron N5105     vgg    5M     |    49.18 cut6_fc1      |    35.77 cut2_pool2    int8z |    8.82 | loc
+rtx4090 Celeron N5105     vgg    1M     |    52.96 cut6_fc1      |    40.99 cut5_pool5    int8z |    8.82 | loc
+rtx4090 Celeron N5105     deits  native |     0.66 cut1_embed    |     0.58 cut1_embed    int8  |    2.88 | OFF
+rtx4090 Celeron N5105     deits  20M    |     7.44 cut1_embed    |     2.01 cut1_embed    int8z |    2.88 | loc -> OFF  FLIP
+rtx4090 Celeron N5105     deits  5M     |    14.99 cut6_cls      |     6.14 cut1_embed    int8z |    2.88 | loc
+rtx4090 Celeron N5105     deits  1M     |    12.67 cut6_cls      |    12.33 cut6_cls      int8  |    2.88 | loc
+rtx4090 Pi 4              r50    native |     0.70 cut0          |     0.70 cut0          fp32  |    2.23 | OFF
+rtx4090 Pi 4              r50    20M    |    12.79 cut0          |     4.98 cut1_maxpool  int8z |    2.23 | loc
+rtx4090 Pi 4              r50    5M     |    20.54 cut6_gap      |    12.57 cut1_maxpool  int8z |    2.23 | loc
+rtx4090 Pi 4              r50    1M     |    22.24 cut6_gap      |    19.98 cut6_gap      int8z |    2.23 | loc
+rtx4090 Pi 4              vgg    native |     0.83 cut0          |     0.83 cut0          fp32  |   10.45 | OFF
+rtx4090 Pi 4              vgg    20M    |    13.20 cut0          |    13.20 cut0          fp32  |   10.45 | loc
+rtx4090 Pi 4              vgg    5M     |    52.42 cut0          |    49.50 cut2_pool2    int8z |   10.45 | loc
+rtx4090 Pi 4              vgg    1M     |    96.20 cut6_fc1      |    93.25 cut5_pool5    int8z |   10.45 | loc
+rtx4090 Pi 4              deits  native |     0.73 cut0          |     0.73 cut0          fp32  |    2.69 | OFF
+rtx4090 Pi 4              deits  20M    |     6.95 cut1_embed    |     2.29 cut1_embed    int8z |    2.69 | loc -> OFF  FLIP
+rtx4090 Pi 4              deits  5M     |    24.61 cut6_cls      |     6.22 cut1_embed    int8z |    2.69 | loc
+rtx4090 Pi 4              deits  1M     |    20.21 cut6_cls      |    19.87 cut6_cls      int8  |    2.69 | loc
+rtx4090 Jetson Orin Nano  r50    native |     0.37 cut6_gap      |     0.37 cut6_gap      int8  |    0.04 | loc
+rtx4090 Jetson Orin Nano  r50    20M    |     0.37 cut6_gap      |     0.24 cut6_gap      int8z |    0.04 | loc
+rtx4090 Jetson Orin Nano  r50    5M     |     0.80 cut6_gap      |     0.30 cut6_gap      int8z |    0.04 | loc
+rtx4090 Jetson Orin Nano  r50    1M     |     3.96 cut6_gap      |     0.96 cut6_gap      int8z |    0.04 | loc
+rtx4090 Jetson Orin Nano  vgg    native |     0.58 cut6_fc1      |     0.58 cut6_fc1      fp32  |    0.18 | loc
+rtx4090 Jetson Orin Nano  vgg    20M    |     0.59 cut6_fc1      |     0.59 cut6_fc1      fp32  |    0.18 | loc
+rtx4090 Jetson Orin Nano  vgg    5M     |     1.55 cut6_fc1      |     1.37 cut5_pool5    int8z |    0.18 | loc
+rtx4090 Jetson Orin Nano  vgg    1M     |     7.72 cut6_fc1      |     3.69 cut5_pool5    int8z |    0.18 | loc
+rtx4090 Jetson Orin Nano  deits  native |     0.41 cut6_cls      |     0.41 cut6_cls      int8  |    0.04 | loc
+rtx4090 Jetson Orin Nano  deits  20M    |     0.41 cut6_cls      |     0.38 cut6_cls      int8  |    0.04 | loc
+rtx4090 Jetson Orin Nano  deits  5M     |     0.41 cut6_cls      |     0.30 cut6_cls      int8  |    0.04 | loc
+rtx4090 Jetson Orin Nano  deits  1M     |     0.69 cut6_cls      |     0.31 cut6_cls      int8  |    0.04 | loc
+rtx4090 AI PC 288V (NPU)  r50    native |     0.26 cut6_gap      |     0.26 cut6_gap      int8  |    0.04 | loc
+rtx4090 AI PC 288V (NPU)  r50    20M    |     0.23 cut6_gap      |     0.14 cut6_gap      int8z |    0.04 | loc
+rtx4090 AI PC 288V (NPU)  r50    5M     |     0.82 cut6_gap      |     0.28 cut6_gap      int8z |    0.04 | loc
+rtx4090 AI PC 288V (NPU)  r50    1M     |     3.91 cut6_gap      |     0.91 cut6_gap      int8z |    0.04 | loc
+rtx4090 AI PC 288V (NPU)  vgg    native |     0.58 cut5_pool5    |     0.55 cut5_pool5    int8  |    0.20 | loc
+rtx4090 AI PC 288V (NPU)  vgg    20M    |     0.64 cut6_fc1      |     0.64 cut6_fc1      fp32  |    0.20 | loc
+rtx4090 AI PC 288V (NPU)  vgg    5M     |     1.70 cut6_fc1      |     1.22 cut5_pool5    int8z |    0.20 | loc
+rtx4090 AI PC 288V (NPU)  vgg    1M     |     8.10 cut6_fc1      |     3.66 cut5_pool5    int8z |    0.20 | loc
+rtx4090 AI PC 288V (NPU)  deits  native |     0.63 cut1_embed    |     0.43 cut1_embed    int8  |    0.13 | loc
+rtx4090 AI PC 288V (NPU)  deits  20M    |     0.61 cut6_cls      |     0.58 cut6_cls      int8  |    0.13 | loc
+rtx4090 AI PC 288V (NPU)  deits  5M     |     0.61 cut6_cls      |     0.52 cut6_cls      int8  |    0.13 | loc
+rtx4090 AI PC 288V (NPU)  deits  1M     |     0.93 cut6_cls      |     0.54 cut6_cls      int8  |    0.13 | loc
+a6000  Celeron N5105     r50    native |     1.01 cut0          |     1.01 cut0          fp32  |    1.82 | OFF
+a6000  Celeron N5105     r50    20M    |    13.60 cut6_gap      |     6.81 cut1_maxpool  int8z |    1.82 | loc
+a6000  Celeron N5105     r50    5M     |    13.12 cut6_gap      |    12.43 cut6_gap      int8z |    1.82 | loc
+a6000  Celeron N5105     r50    1M     |    13.28 cut6_gap      |    10.48 cut6_gap      int8z |    1.82 | loc
+a6000  Celeron N5105     vgg    native |     1.46 cut0          |     1.46 cut0          fp32  |    8.78 | OFF
+a6000  Celeron N5105     vgg    20M    |    23.61 cut0          |    23.61 cut0          fp32  |    8.78 | loc
+a6000  Celeron N5105     vgg    5M     |    72.20 cut6_fc1      |    54.93 cut2_pool2    int8z |    8.78 | loc
+a6000  Celeron N5105     vgg    1M     |    75.24 cut6_fc1      |    60.68 cut5_pool5    int8z |    8.78 | loc
+a6000  Celeron N5105     deits  native |     0.97 cut0          |     0.86 cut1_embed    int8  |    2.84 | OFF
+a6000  Celeron N5105     deits  20M    |    12.17 cut1_embed    |     3.37 cut1_embed    int8z |    2.84 | loc
+a6000  Celeron N5105     deits  5M     |    21.83 cut6_cls      |     9.00 cut1_embed    int8z |    2.84 | loc
+a6000  Celeron N5105     deits  1M     |    21.61 cut6_cls      |    21.02 cut6_cls      int8  |    2.84 | loc
+a6000  Pi 4              r50    native |     0.96 cut0          |     0.96 cut0          fp32  |    2.25 | OFF
+a6000  Pi 4              r50    20M    |    18.96 cut0          |     7.16 cut1_maxpool  int8z |    2.25 | loc
+a6000  Pi 4              r50    5M     |    27.56 cut6_gap      |    17.28 cut1_maxpool  int8z |    2.25 | loc
+a6000  Pi 4              r50    1M     |    30.26 cut6_gap      |    27.16 cut6_gap      int8z |    2.25 | loc
+a6000  Pi 4              vgg    native |     1.38 cut0          |     1.38 cut0          fp32  |   10.41 | OFF
+a6000  Pi 4              vgg    20M    |    19.78 cut0          |    19.78 cut0          fp32  |   10.41 | loc
+a6000  Pi 4              vgg    5M     |    72.86 cut0          |    67.48 cut2_pool2    int8z |   10.41 | loc
+a6000  Pi 4              vgg    1M     |   128.06 cut6_fc1      |   122.06 cut5_pool5    int8z |   10.41 | loc
+a6000  Pi 4              deits  native |     0.92 cut0          |     0.92 cut0          fp32  |    2.70 | OFF
+a6000  Pi 4              deits  20M    |     9.78 cut1_embed    |     3.29 cut1_embed    int8z |    2.70 | loc
+a6000  Pi 4              deits  5M     |    29.13 cut6_cls      |     7.69 cut1_embed    int8z |    2.70 | loc
+a6000  Pi 4              deits  1M     |    29.48 cut6_cls      |    28.98 cut6_cls      int8  |    2.70 | loc
+a6000  Jetson Orin Nano  r50    native |     0.42 cut6_gap      |     0.41 cut6_gap      int8  |    0.04 | loc
+a6000  Jetson Orin Nano  r50    20M    |     0.41 cut6_gap      |     0.25 cut6_gap      int8z |    0.04 | loc
+a6000  Jetson Orin Nano  r50    5M     |     1.08 cut6_gap      |     0.39 cut6_gap      int8z |    0.04 | loc
+a6000  Jetson Orin Nano  r50    1M     |     4.90 cut6_gap      |     1.16 cut6_gap      int8z |    0.04 | loc
+a6000  Jetson Orin Nano  vgg    native |     0.80 cut6_fc1      |     0.80 cut6_fc1      fp32  |    0.18 | loc
+a6000  Jetson Orin Nano  vgg    20M    |     0.78 cut6_fc1      |     0.78 cut6_fc1      fp32  |    0.18 | loc
+a6000  Jetson Orin Nano  vgg    5M     |     2.11 cut6_fc1      |     1.68 cut5_pool5    int8z |    0.18 | loc
+a6000  Jetson Orin Nano  vgg    1M     |     9.77 cut6_fc1      |     4.53 cut5_pool5    int8z |    0.18 | loc
+a6000  Jetson Orin Nano  deits  native |     0.45 cut6_cls      |     0.45 cut6_cls      int8  |    0.04 | loc
+a6000  Jetson Orin Nano  deits  20M    |     0.43 cut6_cls      |     0.39 cut6_cls      int8  |    0.04 | loc
+a6000  Jetson Orin Nano  deits  5M     |     0.43 cut6_cls      |     0.31 cut6_cls      int8  |    0.04 | loc
+a6000  Jetson Orin Nano  deits  1M     |     1.04 cut6_cls      |     0.46 cut6_cls      int8  |    0.04 | loc
+a6000  AI PC 288V (NPU)  r50    native |     0.34 cut6_gap      |     0.33 cut6_gap      int8  |    0.04 | loc
+a6000  AI PC 288V (NPU)  r50    20M    |     0.36 cut6_gap      |     0.20 cut6_gap      int8z |    0.04 | loc
+a6000  AI PC 288V (NPU)  r50    5M     |     1.07 cut6_gap      |     0.35 cut6_gap      int8z |    0.04 | loc
+a6000  AI PC 288V (NPU)  r50    1M     |     4.95 cut6_gap      |     1.13 cut6_gap      int8z |    0.04 | loc
+a6000  AI PC 288V (NPU)  vgg    native |     0.84 cut5_pool5    |     0.78 cut5_pool5    int8  |    0.19 | loc
+a6000  AI PC 288V (NPU)  vgg    20M    |     0.88 cut6_fc1      |     0.88 cut6_fc1      fp32  |    0.19 | loc
+a6000  AI PC 288V (NPU)  vgg    5M     |     2.16 cut6_fc1      |     1.57 cut5_pool5    int8z |    0.19 | loc
+a6000  AI PC 288V (NPU)  vgg    1M     |    10.10 cut6_fc1      |     4.41 cut5_pool5    int8z |    0.19 | loc
+a6000  AI PC 288V (NPU)  deits  native |     0.74 cut1_embed    |     0.55 cut1_embed    int8  |    0.13 | loc
+a6000  AI PC 288V (NPU)  deits  20M    |     0.79 cut6_cls      |     0.75 cut6_cls      int8  |    0.13 | loc
+a6000  AI PC 288V (NPU)  deits  5M     |     0.78 cut6_cls      |     0.65 cut6_cls      int8  |    0.13 | loc
+a6000  AI PC 288V (NPU)  deits  1M     |     1.15 cut6_cls      |     0.65 cut6_cls      int8  |    0.13 | loc
+
+2 of 96 cells change decision with compression; best offload energy with codec / fp32: median 0.84, min 0.23

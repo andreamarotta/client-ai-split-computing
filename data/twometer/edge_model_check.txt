@@ -1,0 +1,26 @@
+RTX 4090 edge, model: idle 67.0 W (placement campaign) + hold 48.1 W + 11.4 mJ per tail GFLOP
+
+ResNet-50 cut0: 88.0 mJ per inference in the model
+      11 req/s: measured 110.2 W (sampled; integrator 107.6 W), model 116.0 W, error +5.3 % (+7.8 %) | above the idle of the placement campaign: 43.2 W vs 49.0 W, error +14 % (+21 %)
+      28 req/s: measured 114.4 W (sampled; integrator 111.0 W), model 117.5 W, error +2.7 % (+5.9 %) | above the idle of the placement campaign: 47.4 W vs 50.6 W, error +7 % (+15 %)
+      49 req/s: measured 120.2 W (sampled; integrator 114.3 W), model 119.4 W, error -0.6 % (+4.5 %) | above the idle of the placement campaign: 53.2 W vs 52.4 W, error -1 % (+11 %)
+      99 req/s: measured 121.2 W (sampled; integrator 120.8 W), model 123.8 W, error +2.1 % (+2.5 %) | above the idle of the placement campaign: 54.3 W vs 56.8 W, error +5 % (+6 %)
+     153 req/s: measured 133.3 W (sampled; integrator 127.4 W), model 128.5 W, error -3.6 % (+0.8 %) | above the idle of the placement campaign: 66.3 W vs 61.5 W, error -7 % (+2 %)
+  linear fit of the measured wall power (sampled): 110.0 W + 146 mJ per inference; model 115.1 W + 88 mJ
+  linear fit of the measured wall power (total): 106.9 W + 137 mJ per inference; model 115.1 W + 88 mJ
+
+ResNet-50 cut6: 0.0 mJ per inference in the model
+      10 req/s: measured 108.7 W (sampled; integrator 106.1 W), model 115.1 W, error +5.8 % (+8.5 %) | above the idle of the placement campaign: 41.8 W vs 48.1 W, error +15 % (+23 %)
+      52 req/s: measured 108.3 W (sampled; integrator 105.7 W), model 115.1 W, error +6.3 % (+8.9 %) | above the idle of the placement campaign: 41.3 W vs 48.1 W, error +17 % (+24 %)
+     196 req/s: measured 112.1 W (sampled; integrator 107.1 W), model 115.1 W, error +2.7 % (+7.4 %) | above the idle of the placement campaign: 45.1 W vs 48.1 W, error +7 % (+20 %)
+     506 req/s: measured 110.3 W (sampled; integrator 107.3 W), model 115.1 W, error +4.3 % (+7.3 %) | above the idle of the placement campaign: 43.3 W vs 48.1 W, error +11 % (+19 %)
+    1004 req/s: measured 111.0 W (sampled; integrator 108.7 W), model 115.1 W, error +3.7 % (+5.9 %) | above the idle of the placement campaign: 44.0 W vs 48.1 W, error +9 % (+15 %)
+    2018 req/s: measured 110.5 W (sampled; integrator 109.2 W), model 115.2 W, error +4.2 % (+5.5 %) | above the idle of the placement campaign: 43.5 W vs 48.2 W, error +11 % (+14 %)
+  linear fit of the measured wall power (sampled): 109.7 W + 1 mJ per inference; model 115.1 W + 0 mJ
+  linear fit of the measured wall power (total): 106.3 W + 2 mJ per inference; model 115.1 W + 0 mJ
+
+wall power of the warm edge, model vs sweep, over both cuts and both readings of the meter: error from -3.6 % to +8.9 %, median |error| 4.9 %
+power above the idle of the placement campaign: error from -7 % to +24 %, median |error| 12 %
+
+marginal energy of a full ResNet-50 offload: model 88 mJ (RTX 4090), 213 mJ (A6000); load sweeps: 133 mJ sensors, 150-179 mJ wall (RTX 4090), 204 mJ sensors (A6000)
+hold power: model 48 W (RTX 4090), 70 W (A6000) at the wall; sweeps, sensors above sensor idle: 47 W (61.9 - 15), 64 W (87.7 - 24)

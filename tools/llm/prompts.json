@@ -1,0 +1,8 @@
+["Explain in a short paragraph why moving computation from a battery-powered device to an edge server can either save or waste energy, depending on the network.",
+ "Write a brief email to a colleague proposing to move our weekly project meeting from Monday morning to Wednesday afternoon, and give one reason.",
+ "List five practical tips for reducing the power consumption of a home Wi-Fi router, with one sentence each.",
+ "Summarize the main differences between a CPU, a GPU and a neural processing unit for running deep learning inference.",
+ "A train leaves at 9:40 and the trip takes 2 hours and 35 minutes. At what time does it arrive? Explain the calculation step by step.",
+ "Describe how a split neural network works when the first layers run on a phone and the remaining layers run on a server.",
+ "Give a short recipe for a simple tomato pasta sauce, including ingredients and steps.",
+ "What are the advantages and disadvantages of running a small language model directly on a laptop instead of calling a cloud service? Answer in a few sentences."]

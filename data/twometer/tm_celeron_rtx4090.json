@@ -1,0 +1,932 @@
+{
+ "args": {
+  "srv": "192.0.2.2",
+  "port": 6010,
+  "backend": "ort",
+  "threads": 4,
+  "cm": "192.0.2.3",
+  "cr": 0.2,
+  "sm": "192.0.2.1",
+  "sr": 5.0,
+  "T": 20.0,
+  "reps": 3,
+  "bands": "native,20,5",
+  "placements": "local,cut0,cut6_gap",
+  "idle": 30.0,
+  "settle": 3.0,
+  "shape": "client",
+  "iface": null,
+  "pre": "bash ~/splitai/tm_pre.sh",
+  "post": "bash ~/splitai/restore_services.sh",
+  "out": "tm_celeron_rtx4090.json"
+ },
+ "iface": "enp1s0",
+ "shape": "client",
+ "host": "minipc",
+ "backend": "ort",
+ "client_meter": {
+  "idn": "GWInstek,GPM-8213,GEX000000,V1.08",
+  "config": {
+   "U_range": ":VOLT:RANG 300.0E+00",
+   "I_range": ":CURR:RANG 200.0E-03",
+   "I_auto": ":CURR:AUTO 0",
+   "items": "230.12E+00,64.554E-03,7.0421E+00,NAN,0"
+  }
+ },
+ "server_meter": {
+  "idn": "GWInstek,GPM-8213,GEX000000,V1.08",
+  "config": {
+   "U_range": ":VOLT:RANG 300.0E+00",
+   "I_range": ":CURR:RANG 5.000E+00",
+   "I_auto": ":CURR:AUTO 0",
+   "items": "230.05E+00,323.92E-03,58.637E+00,NAN,0"
+  }
+ },
+ "runs": [
+  {
+   "n": 142,
+   "dt": 20.130143677999968,
+   "ms": 141.76157519718288,
+   "client_wall_J": 259.73279999999994,
+   "client_wall_W": 12.902679889158433,
+   "client_wall_W_sampled": 12.806753061224475,
+   "server_wall_J": 1156.068,
+   "server_wall_W": 57.42969441710717,
+   "server_wall_W_sampled": 57.63648979591872,
+   "client_sensor_J": {
+    "psys": 1.642879,
+    "core": 154.74704,
+    "package-0": 200.57462
+   },
+   "server_sensor_J": {
+    "package-0": 47.270814,
+    "core": 19.630687,
+    "uncore": 0.003479,
+    "gpu": 206.14123366355852
+   },
+   "server_dt": 20.244866835999346,
+   "server_served": 0,
+   "client_wall_J_per_inf": 1.8291042253521124,
+   "server_wall_J_per_inf": 8.141323943661972,
+   "system_wall_J_per_inf": 9.970428169014085,
+   "client_sensor_J_per_inf": {
+    "psys": 0.011569570422535211,
+    "core": 1.0897678873239436,
+    "package-0": 1.412497323943662
+   },
+   "server_sensor_J_per_inf": {
+    "package-0": 0.3328930563380282,
+    "core": 0.13824427464788733,
+    "uncore": 2.45e-05,
+    "gpu": 1.4516988286166093
+   },
+   "rep": 0,
+   "bw": "native",
+   "placement": "local"
+  },
+  {
+   "n": 1776,
+   "dt": 20.000703410999904,
+   "ms": 11.26165732601346,
+   "client_wall_J": 126.46799999999998,
+   "client_wall_W": 6.3231776103657245,
+   "client_wall_W_sampled": 6.361726804123745,
+   "server_wall_J": 2508.8399999999997,
+   "server_wall_W": 125.43758829102971,
+   "server_wall_W_sampled": 125.03515463917559,
+   "client_sensor_J": {
+    "psys": 1.697322,
+    "core": 41.244828,
+    "package-0": 84.383818
+   },
+   "server_sensor_J": {
+    "package-0": 56.605873,
+    "core": 29.026354,
+    "uncore": 0.003113,
+    "gpu": 1467.1142104342853
+   },
+   "server_dt": 20.13312121099989,
+   "server_served": 1776,
+   "client_wall_J_per_inf": 0.07120945945945945,
+   "server_wall_J_per_inf": 1.412635135135135,
+   "system_wall_J_per_inf": 1.4838445945945944,
+   "client_sensor_J_per_inf": {
+    "psys": 0.0009556993243243243,
+    "core": 0.023223439189189187,
+    "package-0": 0.04751341103603604
+   },
+   "server_sensor_J_per_inf": {
+    "package-0": 0.03187267623873874,
+    "core": 0.016343667792792792,
+    "uncore": 1.7528153153153152e-06,
+    "gpu": 0.8260778211904759
+   },
+   "rep": 0,
+   "bw": "native",
+   "placement": "cut0"
+  },
+  {
+   "n": 139,
+   "dt": 20.007264178000014,
+   "ms": 143.93715235971231,
+   "client_wall_J": 256.68,
+   "client_wall_W": 12.829340269433004,
+   "client_wall_W_sampled": 12.872455670103028,
+   "server_wall_J": 2219.760000000001,
+   "server_wall_W": 110.94770280690595,
+   "server_wall_W_sampled": 110.94360824742229,
+   "client_sensor_J": {
+    "psys": 1.652095,
+    "core": 154.250399,
+    "package-0": 199.334451
+   },
+   "server_sensor_J": {
+    "package-0": 46.888064,
+    "core": 19.398937,
+    "uncore": 0.001953,
+    "gpu": 1227.4776337480434
+   },
+   "server_dt": 20.13152748200082,
+   "server_served": 139,
+   "client_wall_J_per_inf": 1.8466187050359713,
+   "server_wall_J_per_inf": 15.969496402877706,
+   "system_wall_J_per_inf": 17.816115107913674,
+   "client_sensor_J_per_inf": {
+    "psys": 0.011885575539568346,
+    "core": 1.1097151007194244,
+    "package-0": 1.434060798561151
+   },
+   "server_sensor_J_per_inf": {
+    "package-0": 0.33732420143884895,
+    "core": 0.13956069784172662,
+    "uncore": 1.4050359712230217e-05,
+    "gpu": 8.830774343511104
+   },
+   "rep": 0,
+   "bw": "native",
+   "placement": "cut6_gap"
+  },
+  {
+   "n": 80,
+   "dt": 20.14160581100009,
+   "ms": 251.77007263750113,
+   "client_wall_J": 77.0399999999999,
+   "client_wall_W": 3.8249184659311255,
+   "client_wall_W_sampled": 3.777017525773228,
+   "server_wall_J": 2238.4799999999996,
+   "server_wall_W": 111.1371169213073,
+   "server_wall_W_sampled": 111.34288659793839,
+   "client_sensor_J": {
+    "psys": 2.174799,
+    "core": 3.718191,
+    "package-0": 44.117502
+   },
+   "server_sensor_J": {
+    "package-0": 46.006718,
+    "core": 18.389479,
+    "uncore": 0.003418,
+    "gpu": 1248.0550144849021
+   },
+   "server_dt": 20.21446232999915,
+   "server_served": 80,
+   "client_wall_J_per_inf": 0.9629999999999989,
+   "server_wall_J_per_inf": 27.980999999999995,
+   "system_wall_J_per_inf": 28.943999999999996,
+   "client_sensor_J_per_inf": {
+    "psys": 0.0271849875,
+    "core": 0.0464773875,
+    "package-0": 0.551468775
+   },
+   "server_sensor_J_per_inf": {
+    "package-0": 0.575083975,
+    "core": 0.22986848750000002,
+    "uncore": 4.2725e-05,
+    "gpu": 15.600687681061277
+   },
+   "rep": 0,
+   "bw": "20M",
+   "placement": "cut0"
+  },
+  {
+   "n": 139,
+   "dt": 20.048724623,
+   "ms": 144.23542894244605,
+   "client_wall_J": 264.6360000000001,
+   "client_wall_W": 13.199642619481557,
+   "client_wall_W_sampled": 12.76817938144327,
+   "server_wall_J": 2230.559999999999,
+   "server_wall_W": 111.25695234703804,
+   "server_wall_W_sampled": 111.53298969072357,
+   "client_sensor_J": {
+    "psys": 1.718135,
+    "core": 154.383027,
+    "package-0": 199.716896
+   },
+   "server_sensor_J": {
+    "package-0": 47.017274,
+    "core": 19.509105,
+    "uncore": 0.003418,
+    "gpu": 1236.1680030899042
+   },
+   "server_dt": 20.134476742001425,
+   "server_served": 139,
+   "client_wall_J_per_inf": 1.9038561151079143,
+   "server_wall_J_per_inf": 16.04719424460431,
+   "system_wall_J_per_inf": 17.951050359712223,
+   "client_sensor_J_per_inf": {
+    "psys": 0.01236068345323741,
+    "core": 1.1106692589928058,
+    "package-0": 1.436812201438849
+   },
+   "server_sensor_J_per_inf": {
+    "package-0": 0.33825376978417265,
+    "core": 0.14035327338129497,
+    "uncore": 2.4589928057553957e-05,
+    "gpu": 8.893294986258304
+   },
+   "rep": 0,
+   "bw": "20M",
+   "placement": "cut6_gap"
+  },
+  {
+   "n": 20,
+   "dt": 20.087023025999997,
+   "ms": 1004.3511512999999,
+   "client_wall_J": 74.01600000000008,
+   "client_wall_W": 3.6847670211855754,
+   "client_wall_W_sampled": 3.6255135416665687,
+   "server_wall_J": 2239.920000000001,
+   "server_wall_W": 111.51079963918598,
+   "server_wall_W_sampled": 111.84479166666627,
+   "client_sensor_J": {
+    "psys": 2.251032,
+    "core": 2.389154,
+    "package-0": 42.342909
+   },
+   "server_sensor_J": {
+    "package-0": 46.739993,
+    "core": 19.108655,
+    "uncore": 0.001342,
+    "gpu": 1244.2967175830127
+   },
+   "server_dt": 20.224746496998705,
+   "server_served": 20,
+   "client_wall_J_per_inf": 3.7008000000000036,
+   "server_wall_J_per_inf": 111.99600000000005,
+   "system_wall_J_per_inf": 115.69680000000005,
+   "client_sensor_J_per_inf": {
+    "psys": 0.1125516,
+    "core": 0.1194577,
+    "package-0": 2.1171454499999998
+   },
+   "server_sensor_J_per_inf": {
+    "package-0": 2.33699965,
+    "core": 0.9554327499999999,
+    "uncore": 6.71e-05,
+    "gpu": 62.214835879150634
+   },
+   "rep": 0,
+   "bw": "5M",
+   "placement": "cut0"
+  },
+  {
+   "n": 139,
+   "dt": 20.039454535000004,
+   "ms": 144.16873766187052,
+   "client_wall_J": 251.74799999999996,
+   "client_wall_W": 12.562617388627435,
+   "client_wall_W_sampled": 12.533846938775463,
+   "server_wall_J": 2351.8800000000024,
+   "server_wall_W": 117.36247590433737,
+   "server_wall_W_sampled": 112.00500000000035,
+   "client_sensor_J": {
+    "psys": 1.59692,
+    "core": 154.265779,
+    "package-0": 199.630715
+   },
+   "server_sensor_J": {
+    "package-0": 46.658084,
+    "core": 19.101147,
+    "uncore": 0.002442,
+    "gpu": 1240.8719831051967
+   },
+   "server_dt": 20.177674254999147,
+   "server_served": 139,
+   "client_wall_J_per_inf": 1.8111366906474817,
+   "server_wall_J_per_inf": 16.920000000000016,
+   "system_wall_J_per_inf": 18.7311366906475,
+   "client_sensor_J_per_inf": {
+    "psys": 0.011488633093525179,
+    "core": 1.1098257482014389,
+    "package-0": 1.4361921942446043
+   },
+   "server_sensor_J_per_inf": {
+    "package-0": 0.3356696690647482,
+    "core": 0.1374183237410072,
+    "uncore": 1.756834532374101e-05,
+    "gpu": 8.927136569102135
+   },
+   "rep": 0,
+   "bw": "5M",
+   "placement": "cut6_gap"
+  },
+  {
+   "n": 139,
+   "dt": 20.14700604199993,
+   "ms": 144.94248951079086,
+   "client_wall_J": 257.5799999999998,
+   "client_wall_W": 12.785026195109566,
+   "client_wall_W_sampled": 12.420581632653215,
+   "server_wall_J": 1844.279999999999,
+   "server_wall_W": 91.54114493018353,
+   "server_wall_W_sampled": 93.02346938775558,
+   "client_sensor_J": {
+    "psys": 1.601803,
+    "core": 147.657825,
+    "package-0": 193.765739
+   },
+   "server_sensor_J": {
+    "package-0": 47.256959,
+    "core": 19.649853,
+    "uncore": 0.0,
+    "gpu": 929.6613251506533
+   },
+   "server_dt": 20.221806736999497,
+   "server_served": 0,
+   "client_wall_J_per_inf": 1.8530935251798548,
+   "server_wall_J_per_inf": 13.268201438848914,
+   "system_wall_J_per_inf": 15.121294964028769,
+   "client_sensor_J_per_inf": {
+    "psys": 0.011523762589928058,
+    "core": 1.0622865107913668,
+    "package-0": 1.3939981223021582
+   },
+   "server_sensor_J_per_inf": {
+    "package-0": 0.3399781223021583,
+    "core": 0.14136584892086332,
+    "uncore": 0.0,
+    "gpu": 6.688210972306858
+   },
+   "rep": 1,
+   "bw": "native",
+   "placement": "local"
+  },
+  {
+   "n": 1758,
+   "dt": 20.00183621999986,
+   "ms": 11.377608771330978,
+   "client_wall_J": 125.85599999999997,
+   "client_wall_W": 6.292222304778019,
+   "client_wall_W_sampled": 6.282591666666652,
+   "server_wall_J": 2548.079999999999,
+   "server_wall_W": 127.39230398517967,
+   "server_wall_W_sampled": 127.093195876288,
+   "client_sensor_J": {
+    "psys": 1.612727,
+    "core": 40.212421,
+    "package-0": 83.700774
+   },
+   "server_sensor_J": {
+    "package-0": 56.8021,
+    "core": 29.214098,
+    "uncore": 0.003357,
+    "gpu": 1497.5296832620515
+   },
+   "server_dt": 20.128468737999356,
+   "server_served": 1758,
+   "client_wall_J_per_inf": 0.07159044368600681,
+   "server_wall_J_per_inf": 1.4494197952218424,
+   "system_wall_J_per_inf": 1.521010238907849,
+   "client_sensor_J_per_inf": {
+    "psys": 0.0009173646188850968,
+    "core": 0.022873959613196816,
+    "package-0": 0.047611361774744024
+   },
+   "server_sensor_J_per_inf": {
+    "package-0": 0.03231063708759955,
+    "core": 0.016617803185438,
+    "uncore": 1.9095563139931742e-06,
+    "gpu": 0.851837134961349
+   },
+   "rep": 1,
+   "bw": "native",
+   "placement": "cut0"
+  },
+  {
+   "n": 139,
+   "dt": 20.106545636999954,
+   "ms": 144.6514074604313,
+   "client_wall_J": 252.32399999999996,
+   "client_wall_W": 12.549346096311776,
+   "client_wall_W_sampled": 12.581117346939005,
+   "server_wall_J": 2378.88,
+   "server_wall_W": 118.31370952265407,
+   "server_wall_W_sampled": 113.2560204081613,
+   "client_sensor_J": {
+    "psys": 1.587154,
+    "core": 154.602998,
+    "package-0": 200.325048
+   },
+   "server_sensor_J": {
+    "package-0": 47.699218,
+    "core": 20.128183,
+    "uncore": 0.003662,
+    "gpu": 1252.5259988273501
+   },
+   "server_dt": 20.180402918000254,
+   "server_served": 139,
+   "client_wall_J_per_inf": 1.815280575539568,
+   "server_wall_J_per_inf": 17.114244604316546,
+   "system_wall_J_per_inf": 18.929525179856117,
+   "client_sensor_J_per_inf": {
+    "psys": 0.011418374100719424,
+    "core": 1.112251784172662,
+    "package-0": 1.4411873956834533
+   },
+   "server_sensor_J_per_inf": {
+    "package-0": 0.34315984172661873,
+    "core": 0.14480707194244605,
+    "uncore": 2.6345323741007193e-05,
+    "gpu": 9.010978408829857
+   },
+   "rep": 1,
+   "bw": "native",
+   "placement": "cut6_gap"
+  },
+  {
+   "n": 80,
+   "dt": 20.1412764480001,
+   "ms": 251.76595560000126,
+   "client_wall_J": 80.85600000000012,
+   "client_wall_W": 4.014442689804231,
+   "client_wall_W_sampled": 3.8076385416667904,
+   "server_wall_J": 2397.9599999999973,
+   "server_wall_W": 119.05700247901119,
+   "server_wall_W_sampled": 114.32427083333066,
+   "client_sensor_J": {
+    "psys": 2.171198,
+    "core": 3.98583,
+    "package-0": 44.66999
+   },
+   "server_sensor_J": {
+    "package-0": 47.469239,
+    "core": 19.79359,
+    "uncore": 0.00299,
+    "gpu": 1270.4500603228153
+   },
+   "server_dt": 20.263944360000096,
+   "server_served": 80,
+   "client_wall_J_per_inf": 1.0107000000000015,
+   "server_wall_J_per_inf": 29.974499999999967,
+   "system_wall_J_per_inf": 30.98519999999997,
+   "client_sensor_J_per_inf": {
+    "psys": 0.027139975,
+    "core": 0.049822875,
+    "package-0": 0.5583748749999999
+   },
+   "server_sensor_J_per_inf": {
+    "package-0": 0.5933654875000001,
+    "core": 0.24741987499999998,
+    "uncore": 3.7375e-05,
+    "gpu": 15.88062575403519
+   },
+   "rep": 1,
+   "bw": "20M",
+   "placement": "cut0"
+  },
+  {
+   "n": 139,
+   "dt": 20.118518760999905,
+   "ms": 144.73754504316477,
+   "client_wall_J": 255.7799999999998,
+   "client_wall_W": 12.71365964058118,
+   "client_wall_W_sampled": 12.999881632652988,
+   "server_wall_J": 2274.119999999995,
+   "server_wall_W": 113.03615474954427,
+   "server_wall_W_sampled": 113.67469387755126,
+   "client_sensor_J": {
+    "psys": 1.592525,
+    "core": 154.709809,
+    "package-0": 200.459082
+   },
+   "server_sensor_J": {
+    "package-0": 48.128173,
+    "core": 20.47889,
+    "uncore": 0.000245,
+    "gpu": 1258.7477423974924
+   },
+   "server_dt": 20.243264901000657,
+   "server_served": 139,
+   "client_wall_J_per_inf": 1.8401438848920848,
+   "server_wall_J_per_inf": 16.36057553956831,
+   "system_wall_J_per_inf": 18.20071942446039,
+   "client_sensor_J_per_inf": {
+    "psys": 0.011457014388489208,
+    "core": 1.1130202086330936,
+    "package-0": 1.4421516690647482
+   },
+   "server_sensor_J_per_inf": {
+    "package-0": 0.3462458489208633,
+    "core": 0.14733014388489207,
+    "uncore": 1.762589928057554e-06,
+    "gpu": 9.055739153938795
+   },
+   "rep": 1,
+   "bw": "20M",
+   "placement": "cut6_gap"
+  },
+  {
+   "n": 20,
+   "dt": 20.086665697999933,
+   "ms": 1004.3332848999967,
+   "client_wall_J": 75.06000000000013,
+   "client_wall_W": 3.7368073491397826,
+   "client_wall_W_sampled": 3.708160416666677,
+   "server_wall_J": 2392.5600000000004,
+   "server_wall_W": 119.11185439991826,
+   "server_wall_W_sampled": 113.81770833333333,
+   "client_sensor_J": {
+    "psys": 2.24328,
+    "core": 2.638421,
+    "package-0": 42.862439
+   },
+   "server_sensor_J": {
+    "package-0": 47.738587,
+    "core": 20.103647,
+    "uncore": 0.003357,
+    "gpu": 1260.4910312209759
+   },
+   "server_dt": 20.226007672999913,
+   "server_served": 20,
+   "client_wall_J_per_inf": 3.7530000000000063,
+   "server_wall_J_per_inf": 119.62800000000001,
+   "system_wall_J_per_inf": 123.38100000000001,
+   "client_sensor_J_per_inf": {
+    "psys": 0.112164,
+    "core": 0.13192105,
+    "package-0": 2.1431219500000003
+   },
+   "server_sensor_J_per_inf": {
+    "package-0": 2.38692935,
+    "core": 1.00518235,
+    "uncore": 0.00016785000000000001,
+    "gpu": 63.024551561048796
+   },
+   "rep": 1,
+   "bw": "5M",
+   "placement": "cut0"
+  },
+  {
+   "n": 139,
+   "dt": 20.136920047999865,
+   "ms": 144.86992840287675,
+   "client_wall_J": 255.81600000000003,
+   "client_wall_W": 12.703829552395199,
+   "client_wall_W_sampled": 12.95194226804128,
+   "server_wall_J": 2282.3999999999946,
+   "server_wall_W": 113.3440463864134,
+   "server_wall_W_sampled": 114.03877551020219,
+   "client_sensor_J": {
+    "psys": 1.597225,
+    "core": 154.764252,
+    "package-0": 200.622594
+   },
+   "server_sensor_J": {
+    "package-0": 47.650208,
+    "core": 20.038706,
+    "uncore": 0.002624,
+    "gpu": 1260.1825927776736
+   },
+   "server_dt": 20.217747524000515,
+   "server_served": 139,
+   "client_wall_J_per_inf": 1.840402877697842,
+   "server_wall_J_per_inf": 16.42014388489205,
+   "system_wall_J_per_inf": 18.26054676258989,
+   "client_sensor_J_per_inf": {
+    "psys": 0.011490827338129495,
+    "core": 1.1134118848920864,
+    "package-0": 1.4433280143884892
+   },
+   "server_sensor_J_per_inf": {
+    "package-0": 0.34280725179856114,
+    "core": 0.14416335251798562,
+    "uncore": 1.887769784172662e-05,
+    "gpu": 9.066061818544414
+   },
+   "rep": 1,
+   "bw": "5M",
+   "placement": "cut6_gap"
+  },
+  {
+   "n": 138,
+   "dt": 20.048360408999997,
+   "ms": 145.27797397826083,
+   "client_wall_J": 247.89600000000013,
+   "client_wall_W": 12.364901415515059,
+   "client_wall_W_sampled": 12.268125510204133,
+   "server_wall_J": 1929.5999999999985,
+   "server_wall_W": 96.24727212773836,
+   "server_wall_W_sampled": 95.27983673469625,
+   "client_sensor_J": {
+    "psys": 1.692867,
+    "core": 146.634391,
+    "package-0": 192.586299
+   },
+   "server_sensor_J": {
+    "package-0": 47.196961,
+    "core": 19.680004,
+    "uncore": 0.001831,
+    "gpu": 953.5153093388908
+   },
+   "server_dt": 20.144769553000515,
+   "server_served": 0,
+   "client_wall_J_per_inf": 1.7963478260869574,
+   "server_wall_J_per_inf": 13.982608695652164,
+   "system_wall_J_per_inf": 15.778956521739122,
+   "client_sensor_J_per_inf": {
+    "psys": 0.012267152173913044,
+    "core": 1.0625680507246376,
+    "package-0": 1.3955528913043478
+   },
+   "server_sensor_J_per_inf": {
+    "package-0": 0.34200696376811596,
+    "core": 0.14260872463768115,
+    "uncore": 1.3268115942028985e-05,
+    "gpu": 6.909531227093412
+   },
+   "rep": 2,
+   "bw": "native",
+   "placement": "local"
+  },
+  {
+   "n": 1792,
+   "dt": 20.00952630500001,
+   "ms": 11.16603030412947,
+   "client_wall_J": 125.74800000000006,
+   "client_wall_W": 6.284406641279558,
+   "client_wall_W_sampled": 6.2649224489797435,
+   "server_wall_J": 2552.3999999999987,
+   "server_wall_W": 127.55924158795311,
+   "server_wall_W_sampled": 127.544329896908,
+   "client_sensor_J": {
+    "psys": 1.670833,
+    "core": 40.961077,
+    "package-0": 84.442716
+   },
+   "server_sensor_J": {
+    "package-0": 56.296914,
+    "core": 28.708422,
+    "uncore": 0.002991,
+    "gpu": 1504.5636050991343
+   },
+   "server_dt": 20.12373933100025,
+   "server_served": 1792,
+   "client_wall_J_per_inf": 0.07017187500000004,
+   "server_wall_J_per_inf": 1.4243303571428565,
+   "system_wall_J_per_inf": 1.4945022321428565,
+   "client_sensor_J_per_inf": {
+    "psys": 0.0009323844866071429,
+    "core": 0.022857743861607143,
+    "package-0": 0.047122051339285716
+   },
+   "server_sensor_J_per_inf": {
+    "package-0": 0.03141568861607143,
+    "core": 0.016020324776785715,
+    "uncore": 1.6690848214285715e-06,
+    "gpu": 0.8396002260597848
+   },
+   "rep": 2,
+   "bw": "native",
+   "placement": "cut0"
+  },
+  {
+   "n": 139,
+   "dt": 20.12244706399997,
+   "ms": 144.76580621582713,
+   "client_wall_J": 256.24799999999965,
+   "client_wall_W": 12.73443528935602,
+   "client_wall_W_sampled": 12.930526530612116,
+   "server_wall_J": 2275.2000000000053,
+   "server_wall_W": 113.06775924238597,
+   "server_wall_W_sampled": 113.90244897959245,
+   "client_sensor_J": {
+    "psys": 1.583248,
+    "core": 154.665437,
+    "package-0": 200.477331
+   },
+   "server_sensor_J": {
+    "package-0": 47.483827,
+    "core": 19.784739,
+    "uncore": 0.001464,
+    "gpu": 1260.4613122391966
+   },
+   "server_dt": 20.27561084700028,
+   "server_served": 139,
+   "client_wall_J_per_inf": 1.843510791366904,
+   "server_wall_J_per_inf": 16.368345323741046,
+   "system_wall_J_per_inf": 18.21185611510795,
+   "client_sensor_J_per_inf": {
+    "psys": 0.011390273381294964,
+    "core": 1.1127009856115109,
+    "package-0": 1.4422829568345323
+   },
+   "server_sensor_J_per_inf": {
+    "package-0": 0.34161026618705037,
+    "core": 0.14233625179856113,
+    "uncore": 1.0532374100719424e-05,
+    "gpu": 9.068066994526594
+   },
+   "rep": 2,
+   "bw": "native",
+   "placement": "cut6_gap"
+  },
+  {
+   "n": 80,
+   "dt": 20.141291093999826,
+   "ms": 251.76613867499782,
+   "client_wall_J": 77.75999999999942,
+   "client_wall_W": 3.8607256921660027,
+   "client_wall_W_sampled": 3.8748687499998673,
+   "server_wall_J": 2293.2000000000016,
+   "server_wall_W": 113.85566045878537,
+   "server_wall_W_sampled": 114.04917525773125,
+   "client_sensor_J": {
+    "psys": 2.170648,
+    "core": 4.234303,
+    "package-0": 45.054328
+   },
+   "server_sensor_J": {
+    "package-0": 46.637759,
+    "core": 18.942395,
+    "uncore": 0.002503,
+    "gpu": 1270.5384110010564
+   },
+   "server_dt": 20.263520274998882,
+   "server_served": 80,
+   "client_wall_J_per_inf": 0.9719999999999928,
+   "server_wall_J_per_inf": 28.66500000000002,
+   "system_wall_J_per_inf": 29.63700000000001,
+   "client_sensor_J_per_inf": {
+    "psys": 0.0271331,
+    "core": 0.0529287875,
+    "package-0": 0.5631790999999999
+   },
+   "server_sensor_J_per_inf": {
+    "package-0": 0.5829719875,
+    "core": 0.2367799375,
+    "uncore": 3.12875e-05,
+    "gpu": 15.881730137513205
+   },
+   "rep": 2,
+   "bw": "20M",
+   "placement": "cut0"
+  },
+  {
+   "n": 139,
+   "dt": 20.129990304999865,
+   "ms": 144.82007413668967,
+   "client_wall_J": 258.12000000000035,
+   "client_wall_W": 12.822658932721334,
+   "client_wall_W_sampled": 12.897767010309124,
+   "server_wall_J": 2282.3999999999946,
+   "server_wall_W": 113.38306503968333,
+   "server_wall_W_sampled": 114.0734693877564,
+   "client_sensor_J": {
+    "psys": 1.593929,
+    "core": 154.691438,
+    "package-0": 200.558019
+   },
+   "server_sensor_J": {
+    "package-0": 48.054076,
+    "core": 20.346384,
+    "uncore": 0.002685,
+    "gpu": 1262.8310215645397
+   },
+   "server_dt": 20.271287123998263,
+   "server_served": 139,
+   "client_wall_J_per_inf": 1.8569784172661896,
+   "server_wall_J_per_inf": 16.42014388489205,
+   "system_wall_J_per_inf": 18.277122302158237,
+   "client_sensor_J_per_inf": {
+    "psys": 0.01146711510791367,
+    "core": 1.1128880431654677,
+    "package-0": 1.4428634460431655
+   },
+   "server_sensor_J_per_inf": {
+    "package-0": 0.3457127769784173,
+    "core": 0.1463768633093525,
+    "uncore": 1.931654676258993e-05,
+    "gpu": 9.085115263054242
+   },
+   "rep": 2,
+   "bw": "20M",
+   "placement": "cut6_gap"
+  },
+  {
+   "n": 20,
+   "dt": 20.08726866500001,
+   "ms": 1004.3634332500004,
+   "client_wall_J": 74.87999999999974,
+   "client_wall_W": 3.7277342802941846,
+   "client_wall_W_sampled": 3.6561645833331036,
+   "server_wall_J": 2285.999999999999,
+   "server_wall_W": 113.80342634551992,
+   "server_wall_W_sampled": 114.07905263158119,
+   "client_sensor_J": {
+    "psys": 2.241571,
+    "core": 2.643121,
+    "package-0": 42.96626
+   },
+   "server_sensor_J": {
+    "package-0": 47.432923,
+    "core": 19.824595,
+    "uncore": 0.001465,
+    "gpu": 1261.519276822888
+   },
+   "server_dt": 20.206024350000007,
+   "server_served": 20,
+   "client_wall_J_per_inf": 3.743999999999987,
+   "server_wall_J_per_inf": 114.29999999999995,
+   "system_wall_J_per_inf": 118.04399999999994,
+   "client_sensor_J_per_inf": {
+    "psys": 0.11207855,
+    "core": 0.13215605,
+    "package-0": 2.148313
+   },
+   "server_sensor_J_per_inf": {
+    "package-0": 2.37164615,
+    "core": 0.9912297499999999,
+    "uncore": 7.324999999999999e-05,
+    "gpu": 63.0759638411444
+   },
+   "rep": 2,
+   "bw": "5M",
+   "placement": "cut0"
+  },
+  {
+   "n": 138,
+   "dt": 20.00800280400017,
+   "ms": 144.98552756521863,
+   "client_wall_J": 259.5600000000002,
+   "client_wall_W": 12.972809057589032,
+   "client_wall_W_sampled": 12.888350515464163,
+   "server_wall_J": 2289.599999999997,
+   "server_wall_W": 114.43421027221372,
+   "server_wall_W_sampled": 114.33639175257497,
+   "client_sensor_J": {
+    "psys": 1.586422,
+    "core": 153.774753,
+    "package-0": 199.335122
+   },
+   "server_sensor_J": {
+    "package-0": 47.521119,
+    "core": 20.051097,
+    "uncore": 0.001587,
+    "gpu": 1252.9550158639904
+   },
+   "server_dt": 20.0972624119986,
+   "server_served": 138,
+   "client_wall_J_per_inf": 1.8808695652173926,
+   "server_wall_J_per_inf": 16.591304347826068,
+   "system_wall_J_per_inf": 18.472173913043456,
+   "client_sensor_J_per_inf": {
+    "psys": 0.011495811594202899,
+    "core": 1.1143098043478261,
+    "package-0": 1.4444574057971016
+   },
+   "server_sensor_J_per_inf": {
+    "package-0": 0.3443559347826087,
+    "core": 0.14529780434782608,
+    "uncore": 1.15e-05,
+    "gpu": 9.079384172927467
+   },
+   "rep": 2,
+   "bw": "5M",
+   "placement": "cut6_gap"
+  }
+ ],
+ "idle": {
+  "n": 0,
+  "dt": 30.030220218000068,
+  "ms": 30030.220218000068,
+  "client_wall_J": 110.18159999999999,
+  "client_wall_W": 3.6690240431189816,
+  "client_wall_W_sampled": 3.6529531468531573,
+  "server_wall_J": 1739.7359999999999,
+  "server_wall_W": 57.93284189628436,
+  "server_wall_W_sampled": 58.17185211267607,
+  "client_sensor_J": {
+   "psys": 3.38964,
+   "core": 3.175224,
+   "package-0": 62.716148
+  },
+  "server_sensor_J": {
+   "package-0": 70.231876,
+   "core": 29.032152,
+   "uncore": 0.002991,
+   "gpu": 334.9977093947873
+  },
+  "server_dt": 30.179760277998867,
+  "server_served": 0
+ }
+}

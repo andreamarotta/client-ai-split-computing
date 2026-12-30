@@ -1,0 +1,6 @@
+2026-12-06, aipc (AI PC 288V), OpenVINO NPU vs CPU (f32 hint), deeplabv3mnv3.onnx on seg_in64.npy (64 inputs):
+out shape (1, 21, 512, 512) dtype float32
+pixel agreement NPU vs CPU: mean 0.9994 min 0.9831
+IoU NPU vs CPU over 18 present classes: mean 0.988 min 0.850
+max |logit diff| 0.103
+class shares identical to 3 decimals (background 0.79). The NPU segmentation output is correct.

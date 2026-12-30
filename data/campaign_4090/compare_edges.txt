@@ -1,0 +1,40 @@
+Edge floor comparison, loopback generator, 8 s windows x 3 reps. mJ/inf = GPU+CPU package sensors; wall = GW Instek GPM-8213 (rtx4090 only).
+model     cond    A6000/s   4090/s |  A6000mJ   4090mJ   ratio |  A6000 W   4090 W  wall W | wallmJ w/sens
+r50       c=1         228      229 |      611      417    0.68 |      139       96     145 |    623   1.49
+r50       c=64        964     1373 |      282      155    0.55 |      272      213     267 |    196   1.26
+r152      c=1         166      194 |     1426      808    0.57 |      236      157     210 |   1071   1.33
+r152      c=64        531      857 |      575      303    0.53 |      305      260     318 |    366   1.21
+vgg       c=1         206      234 |     1279      654    0.51 |      263      153     207 |    870   1.33
+vgg       c=64        632      767 |      474      357    0.75 |      299      274     333 |    427   1.20
+r50 PL350 c=64        958     1235 |      286      152    0.53 |      274      188     242 |    197   1.30
+r50 PL250 c=64        934     1326 |      228      148    0.65 |      213      197     258 |    190   1.28
+r50 PL150 c=64        891     1278 |      187      132    0.70 |      167      168     225 |    175   1.33
+r50 PL350 100rps      101       99 |     1105      778    0.70 |      111       77     127 |   1254   1.61
+r50 PL150 100rps      102      104 |     1052      733    0.70 |      107       76     125 |   1181   1.61
+
+A6000 power-cap rows are matched to the nearest a6000 cap (350->300, 250->200). Idle (true, after reboot): 4090 GPU 12 W + pkg 3 W, wall 56 W; A6000 GPU 20 W + pkg 4 W.
+Readiness after load: 4090 GPU ~60 W (lingers), wall ~110 W; A6000 GPU 80-110 W.
+
+Network part (generator loadgen over gigabit), same conditions on both edges. wall = Instek on rtx4090 only.
+key       cond     A6000/s   4090/s |  A6000mJ   4090mJ   ratio | wallmJ wall W
+r50 cut0  c=1           78       78 |     1202      960    0.80 |   1562  123.0
+r50 cut0  c=8          155      154 |      702      538    0.77 |    845  131.8
+r152 cut0 c=1           59       58 |     2035     1467    0.72 |   2297  135.3
+r152 cut0 c=8          154      156 |     1254      717    0.57 |   1031  163.0
+vgg cut0  c=8          153      154 |     1093      708    0.65 |   1014  159.1
+r50 cut6  c=1          314      309 |      278      204    0.73 |    352  110.0
+r50 cut6  c=32        3916     3841 |       22       17    0.76 |     30  115.4
+vgg cut6  c=32        3868     3857 |       26       19    0.74 |     32  124.2
+r50 cut0  10rps         10       11 |     8776     5876    0.67 |  10101  109.3
+r50 cut0  50rps         53       49 |     1875     1390    0.74 |   2318  115.8
+r50 cut0  100rps       100       99 |     1085      760    0.70 |   1225  121.6
+r50 cut0  150rps       151      153 |      778      531    0.68 |    838  129.8
+r50 cut6  10rps          9       10 |    10116     6058    0.60 |  10548  107.8
+r50 cut6  200rps       206      196 |      424      314    0.74 |    548  108.6
+r50 cut6  1000rps      993     1004 |       89       63    0.70 |    109  110.3
+r50 cut6  2000rps     1999     2018 |       44       31    0.71 |     54  111.7
+
+4090 r50 cut0 open-loop fit E(lambda) = P_ready/lambda + e_marg: sensors P=61.9 W e=133 mJ; wall P=107.4 W e=140 mJ
+
+A6000 r50 cut0 open-loop fit E(lambda) = P_ready/lambda + e_marg: sensors P=87.7 W e=204 mJ
+Gigabit caps cut0 at ~150 req/s on the 4090 exactly as on the A6000 (link-bound, GPU 25-30% busy); cut6 reaches 3850 req/s at 30 mJ wall per inference.

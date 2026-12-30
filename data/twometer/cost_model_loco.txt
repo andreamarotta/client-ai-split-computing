@@ -1,0 +1,72 @@
+LOCO cost model, CV classification (7 models, all cuts, 4 bands, 2 servers); held-out client calibrated on a few a6000 windows
+
+=== view incr, calibration level 1: R50 local, DQN local, R50 cut0 native (3 windows)
+
+held out: Celeron N5105  (R50 53 GFLOP/s, call overhead 0.00 ms, P_act 12.4 W, P_com 6.6 W, native 693 Mbit/s)
+  energy error: median 20 %, p90 167 % over 331 cells; time error: median 17 %, p90 208 %
+  decisions (56 server x model x band): same placement 91 %, same local/offload 93 %, energy regret median 0.0 %, mean 11.0 %, max 297 %
+  baselines: always local: right 86 %, mean regret 51 %; always cut0: right 12 %, mean regret 37886 %
+
+held out: Pi 4  (R50 21 GFLOP/s, call overhead 1.08 ms, P_act 6.0 W, P_com 3.5 W, native 606 Mbit/s)
+  energy error: median 16 %, p90 137 % over 331 cells; time error: median 17 %, p90 129 %
+  decisions (56 server x model x band): same placement 95 %, same local/offload 95 %, energy regret median 0.0 %, mean 3.5 %, max 120 %
+  baselines: always local: right 84 %, mean regret 61 %; always cut0: right 16 %, mean regret 20685 %
+
+held out: Jetson Orin Nano  (R50 4611 GFLOP/s, call overhead 0.42 ms, P_act 18.8 W, P_com 6.1 W, native 597 Mbit/s)
+  energy error: median 12 %, p90 56 % over 331 cells; time error: median 12 %, p90 54 %
+  decisions (56 server x model x band): same placement 100 %, same local/offload 100 %, energy regret median 0.0 %, mean 0.0 %, max 0 %
+  baselines: always local: right 100 %, mean regret 0 %; always cut0: right 0 %, mean regret 283436 %
+
+held out: AI PC 288V (NPU)  (R50 5856 GFLOP/s, call overhead 0.17 ms, P_act 26.3 W, P_com 9.8 W, native 675 Mbit/s)
+  energy error: median 14 %, p90 57 % over 331 cells; time error: median 17 %, p90 56 %
+  decisions (56 server x model x band): same placement 100 %, same local/offload 100 %, energy regret median 0.0 %, mean 0.0 %, max 0 %
+  baselines: always local: right 100 %, mean regret 0 %; always cut0: right 0 %, mean regret 275204 %
+
+=== view incr, calibration level 2: level 1 + MobileNetV3 and DeiT-S local, one probe per operator family (5 windows)
+
+held out: Celeron N5105  (R50 53 GFLOP/s, call overhead 0.00 ms, P_act 12.4 W, P_com 6.6 W, native 693 Mbit/s)
+  energy error: median 17 %, p90 32 % over 329 cells; time error: median 14 %, p90 19 %
+  decisions (56 server x model x band): same placement 98 %, same local/offload 100 %, energy regret median 0.0 %, mean 0.0 %, max 3 %
+  baselines: always local: right 86 %, mean regret 51 %; always cut0: right 12 %, mean regret 37886 %
+
+held out: Pi 4  (R50 21 GFLOP/s, call overhead 1.08 ms, P_act 6.0 W, P_com 3.5 W, native 606 Mbit/s)
+  energy error: median 10 %, p90 24 % over 329 cells; time error: median 11 %, p90 20 %
+  decisions (56 server x model x band): same placement 98 %, same local/offload 98 %, energy regret median 0.0 %, mean 0.3 %, max 15 %
+  baselines: always local: right 84 %, mean regret 61 %; always cut0: right 16 %, mean regret 20685 %
+
+held out: Jetson Orin Nano  (R50 4611 GFLOP/s, call overhead 0.42 ms, P_act 18.8 W, P_com 6.1 W, native 597 Mbit/s)
+  energy error: median 12 %, p90 50 % over 329 cells; time error: median 12 %, p90 49 %
+  decisions (56 server x model x band): same placement 100 %, same local/offload 100 %, energy regret median 0.0 %, mean 0.0 %, max 0 %
+  baselines: always local: right 100 %, mean regret 0 %; always cut0: right 0 %, mean regret 283436 %
+
+held out: AI PC 288V (NPU)  (R50 5856 GFLOP/s, call overhead 0.17 ms, P_act 26.3 W, P_com 9.8 W, native 675 Mbit/s)
+  energy error: median 13 %, p90 50 % over 329 cells; time error: median 16 %, p90 49 %
+  decisions (56 server x model x band): same placement 100 %, same local/offload 100 %, energy regret median 0.0 %, mean 0.0 %, max 0 %
+  baselines: always local: right 100 %, mean regret 0 %; always cut0: right 0 %, mean regret 275204 %
+
+=== view sys0, calibration level 2: level 1 + MobileNetV3 and DeiT-S local, one probe per operator family (5 windows)
+
+held out: Celeron N5105  (R50 53 GFLOP/s, call overhead 0.00 ms, P_act 12.4 W, P_com 6.6 W, native 693 Mbit/s)
+  energy error: median 16 %, p90 28 % over 329 cells; time error: median 14 %, p90 19 %
+  decisions (56 server x model x band): same placement 91 %, same local/offload 96 %, energy regret median 0.0 %, mean 1.0 %, max 21 %
+  baselines: always local: right 73 %, mean regret 245 %; always cut0: right 20 %, mean regret 12412 %
+
+held out: Pi 4  (R50 21 GFLOP/s, call overhead 1.08 ms, P_act 6.0 W, P_com 3.5 W, native 606 Mbit/s)
+  energy error: median 10 %, p90 21 % over 329 cells; time error: median 11 %, p90 20 %
+  decisions (56 server x model x band): same placement 95 %, same local/offload 95 %, energy regret median 0.0 %, mean 1.3 %, max 45 %
+  baselines: always local: right 66 %, mean regret 543 %; always cut0: right 30 %, mean regret 3355 %
+
+held out: Jetson Orin Nano  (R50 4611 GFLOP/s, call overhead 0.42 ms, P_act 18.8 W, P_com 6.1 W, native 597 Mbit/s)
+  energy error: median 11 %, p90 48 % over 329 cells; time error: median 12 %, p90 49 %
+  decisions (56 server x model x band): same placement 100 %, same local/offload 100 %, energy regret median 0.0 %, mean 0.0 %, max 0 %
+  baselines: always local: right 100 %, mean regret 0 %; always cut0: right 0 %, mean regret 94113 %
+
+held out: AI PC 288V (NPU)  (R50 5856 GFLOP/s, call overhead 0.17 ms, P_act 26.3 W, P_com 9.8 W, native 675 Mbit/s)
+  energy error: median 14 %, p90 49 % over 329 cells; time error: median 16 %, p90 49 %
+  decisions (56 server x model x band): same placement 100 %, same local/offload 100 %, energy regret median 0.0 %, mean 0.0 %, max 0 %
+  baselines: always local: right 100 %, mean regret 0 %; always cut0: right 0 %, mean regret 133961 %
+
+shared parameters fitted on all four clients:
+  rtx4090 kappa 1.15, tau 0.5 ms, a -0.01 ms/GFLOP, dP 48.1 W, e 0.01 J/GFLOP
+  a6000  kappa 1.16, tau 0.2 ms, a 0.03 ms/GFLOP, dP 70.2 W, e 0.03 J/GFLOP
+  eta (throughput relative to R50): r50 1.00, vgg 1.06, r152 1.11, mnv3 0.20, effb0 0.17, deits 0.52, dqn 0.41

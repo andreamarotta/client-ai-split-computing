@@ -1,0 +1,12 @@
+Local LLM/VLM on Pi 4 vs Celeron N5105 (llama.cpp CPU build, 4 threads, campaign G vs a6000, median of 3 reps):
+model  client   e2e s  decode tok/s  prompt tok/s  client W  client J/req
+q05    Celeron  17.6   5.9           8.3           10.7      189
+q05    Pi 4      9.9   8.6          21.7            6.2       62
+q15    Celeron  24.5   4.0           6.4           10.6      263
+q15    Pi 4     25.1   3.6           7.4            6.5      164
+vlm    Celeron  52.9  10.4           3.2           10.3      546
+vlm    Pi 4     35.8   8.6           5.3            6.4      231
+Reading: the Pi wins where compute dominates (prompt processing, the 0.5B model); on the 1.5B model decode, which is
+memory-bound, the Celeron is level or ahead. Consistent with the N5105 (Tremont) lacking AVX/AVX2/FMA, so llama.cpp's
+quantized x86 kernels fall back to slow paths, while the Cortex-A72 uses the NEON kernels. Not a measurement artefact.
+To confirm on the next Celeron boot: llama-server prints system_info (AVX = 0, AVX2 = 0 expected).

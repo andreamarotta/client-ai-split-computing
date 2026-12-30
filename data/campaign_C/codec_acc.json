@@ -1,0 +1,614 @@
+[
+ {
+  "model": "r50",
+  "cut": "cut1_maxpool",
+  "codec": "fp32",
+  "top1": 0.775,
+  "agree_fp32": 1.0,
+  "bytes": 802816.0,
+  "enc_ms_a6000": 0.05444984999485314
+ },
+ {
+  "model": "r50",
+  "cut": "cut1_maxpool",
+  "codec": "fp16",
+  "top1": 0.775,
+  "agree_fp32": 1.0,
+  "bytes": 401408.0,
+  "enc_ms_a6000": 0.40271505844430067
+ },
+ {
+  "model": "r50",
+  "cut": "cut1_maxpool",
+  "codec": "int8",
+  "top1": 0.775,
+  "agree_fp32": 1.0,
+  "bytes": 200704.0,
+  "enc_ms_a6000": 0.24768881587078795
+ },
+ {
+  "model": "r50",
+  "cut": "cut1_maxpool",
+  "codec": "int8z",
+  "top1": 0.775,
+  "agree_fp32": 1.0,
+  "bytes": 117790.49,
+  "enc_ms_a6000": 2.7368619352637324
+ },
+ {
+  "model": "r50",
+  "cut": "cut2_stage1",
+  "codec": "fp32",
+  "top1": 0.775,
+  "agree_fp32": 1.0,
+  "bytes": 3211264.0,
+  "enc_ms_a6000": 0.18847328508854844
+ },
+ {
+  "model": "r50",
+  "cut": "cut2_stage1",
+  "codec": "fp16",
+  "top1": 0.775,
+  "agree_fp32": 1.0,
+  "bytes": 1605632.0,
+  "enc_ms_a6000": 2.064756085019326
+ },
+ {
+  "model": "r50",
+  "cut": "cut2_stage1",
+  "codec": "int8",
+  "top1": 0.775,
+  "agree_fp32": 1.0,
+  "bytes": 802816.0,
+  "enc_ms_a6000": 1.1570675362600014
+ },
+ {
+  "model": "r50",
+  "cut": "cut2_stage1",
+  "codec": "int8z",
+  "top1": 0.775,
+  "agree_fp32": 1.0,
+  "bytes": 520099.355,
+  "enc_ms_a6000": 11.294027519325027
+ },
+ {
+  "model": "r50",
+  "cut": "cut3_stage2",
+  "codec": "fp32",
+  "top1": 0.775,
+  "agree_fp32": 1.0,
+  "bytes": 1605632.0,
+  "enc_ms_a6000": 0.09677579451818019
+ },
+ {
+  "model": "r50",
+  "cut": "cut3_stage2",
+  "codec": "fp16",
+  "top1": 0.775,
+  "agree_fp32": 1.0,
+  "bytes": 802816.0,
+  "enc_ms_a6000": 1.2139651314646471
+ },
+ {
+  "model": "r50",
+  "cut": "cut3_stage2",
+  "codec": "int8",
+  "top1": 0.775,
+  "agree_fp32": 1.0,
+  "bytes": 401408.0,
+  "enc_ms_a6000": 0.521592480072286
+ },
+ {
+  "model": "r50",
+  "cut": "cut3_stage2",
+  "codec": "int8z",
+  "top1": 0.775,
+  "agree_fp32": 1.0,
+  "bytes": 278678.425,
+  "enc_ms_a6000": 6.642437544796849
+ },
+ {
+  "model": "r50",
+  "cut": "cut4_stage3",
+  "codec": "fp32",
+  "top1": 0.775,
+  "agree_fp32": 1.0,
+  "bytes": 802816.0,
+  "enc_ms_a6000": 0.06646647583693266
+ },
+ {
+  "model": "r50",
+  "cut": "cut4_stage3",
+  "codec": "fp16",
+  "top1": 0.775,
+  "agree_fp32": 1.0,
+  "bytes": 401408.0,
+  "enc_ms_a6000": 0.679272384440992
+ },
+ {
+  "model": "r50",
+  "cut": "cut4_stage3",
+  "codec": "int8",
+  "top1": 0.775,
+  "agree_fp32": 1.0,
+  "bytes": 200704.0,
+  "enc_ms_a6000": 0.25054655445273966
+ },
+ {
+  "model": "r50",
+  "cut": "cut4_stage3",
+  "codec": "int8z",
+  "top1": 0.775,
+  "agree_fp32": 1.0,
+  "bytes": 116577.55,
+  "enc_ms_a6000": 2.964586559392046
+ },
+ {
+  "model": "r50",
+  "cut": "cut5_stage4",
+  "codec": "fp32",
+  "top1": 0.775,
+  "agree_fp32": 1.0,
+  "bytes": 401408.0,
+  "enc_ms_a6000": 0.041180951084243134
+ },
+ {
+  "model": "r50",
+  "cut": "cut5_stage4",
+  "codec": "fp16",
+  "top1": 0.775,
+  "agree_fp32": 1.0,
+  "bytes": 200704.0,
+  "enc_ms_a6000": 0.34694852016400546
+ },
+ {
+  "model": "r50",
+  "cut": "cut5_stage4",
+  "codec": "int8",
+  "top1": 0.775,
+  "agree_fp32": 1.0,
+  "bytes": 100352.0,
+  "enc_ms_a6000": 0.13040914534940384
+ },
+ {
+  "model": "r50",
+  "cut": "cut5_stage4",
+  "codec": "int8z",
+  "top1": 0.775,
+  "agree_fp32": 1.0,
+  "bytes": 56324.65,
+  "enc_ms_a6000": 1.4059333511977457
+ },
+ {
+  "model": "r50",
+  "cut": "cut6_gap",
+  "codec": "fp32",
+  "top1": 0.775,
+  "agree_fp32": 1.0,
+  "bytes": 8192.0,
+  "enc_ms_a6000": 0.010311685764463618
+ },
+ {
+  "model": "r50",
+  "cut": "cut6_gap",
+  "codec": "fp16",
+  "top1": 0.775,
+  "agree_fp32": 1.0,
+  "bytes": 4096.0,
+  "enc_ms_a6000": 0.010799405572470278
+ },
+ {
+  "model": "r50",
+  "cut": "cut6_gap",
+  "codec": "int8",
+  "top1": 0.775,
+  "agree_fp32": 1.0,
+  "bytes": 2048.0,
+  "enc_ms_a6000": 0.030530000367434695
+ },
+ {
+  "model": "r50",
+  "cut": "cut6_gap",
+  "codec": "int8z",
+  "top1": 0.775,
+  "agree_fp32": 1.0,
+  "bytes": 1634.97,
+  "enc_ms_a6000": 0.056620621180627495
+ },
+ {
+  "model": "vgg",
+  "cut": "cut1_pool1",
+  "codec": "fp32",
+  "top1": 0.79,
+  "agree_fp32": 1.0,
+  "bytes": 3211264.0,
+  "enc_ms_a6000": 0.23432330053765327
+ },
+ {
+  "model": "vgg",
+  "cut": "cut1_pool1",
+  "codec": "fp16",
+  "top1": 0.79,
+  "agree_fp32": 1.0,
+  "bytes": 1605632.0,
+  "enc_ms_a6000": 2.2436108061810955
+ },
+ {
+  "model": "vgg",
+  "cut": "cut1_pool1",
+  "codec": "int8",
+  "top1": 0.795,
+  "agree_fp32": 0.985,
+  "bytes": 802816.0,
+  "enc_ms_a6000": 1.1570284781919327
+ },
+ {
+  "model": "vgg",
+  "cut": "cut1_pool1",
+  "codec": "int8z",
+  "top1": 0.795,
+  "agree_fp32": 0.985,
+  "bytes": 441076.27,
+  "enc_ms_a6000": 9.685196395148523
+ },
+ {
+  "model": "vgg",
+  "cut": "cut2_pool2",
+  "codec": "fp32",
+  "top1": 0.79,
+  "agree_fp32": 1.0,
+  "bytes": 1605632.0,
+  "enc_ms_a6000": 0.1297686481848359
+ },
+ {
+  "model": "vgg",
+  "cut": "cut2_pool2",
+  "codec": "fp16",
+  "top1": 0.79,
+  "agree_fp32": 1.0,
+  "bytes": 802816.0,
+  "enc_ms_a6000": 1.4586168821551837
+ },
+ {
+  "model": "vgg",
+  "cut": "cut2_pool2",
+  "codec": "int8",
+  "top1": 0.795,
+  "agree_fp32": 0.995,
+  "bytes": 401408.0,
+  "enc_ms_a6000": 0.5302969145122916
+ },
+ {
+  "model": "vgg",
+  "cut": "cut2_pool2",
+  "codec": "int8z",
+  "top1": 0.795,
+  "agree_fp32": 0.995,
+  "bytes": 244012.18,
+  "enc_ms_a6000": 5.654812340508215
+ },
+ {
+  "model": "vgg",
+  "cut": "cut3_pool3",
+  "codec": "fp32",
+  "top1": 0.79,
+  "agree_fp32": 1.0,
+  "bytes": 802816.0,
+  "enc_ms_a6000": 0.071979316562647
+ },
+ {
+  "model": "vgg",
+  "cut": "cut3_pool3",
+  "codec": "fp16",
+  "top1": 0.79,
+  "agree_fp32": 1.0,
+  "bytes": 401408.0,
+  "enc_ms_a6000": 0.7122714101569727
+ },
+ {
+  "model": "vgg",
+  "cut": "cut3_pool3",
+  "codec": "int8",
+  "top1": 0.785,
+  "agree_fp32": 0.995,
+  "bytes": 200704.0,
+  "enc_ms_a6000": 0.2592924148484599
+ },
+ {
+  "model": "vgg",
+  "cut": "cut3_pool3",
+  "codec": "int8z",
+  "top1": 0.785,
+  "agree_fp32": 0.995,
+  "bytes": 96219.985,
+  "enc_ms_a6000": 2.4865327661973424
+ },
+ {
+  "model": "vgg",
+  "cut": "cut4_pool4",
+  "codec": "fp32",
+  "top1": 0.79,
+  "agree_fp32": 1.0,
+  "bytes": 401408.0,
+  "enc_ms_a6000": 0.03993460108176805
+ },
+ {
+  "model": "vgg",
+  "cut": "cut4_pool4",
+  "codec": "fp16",
+  "top1": 0.79,
+  "agree_fp32": 1.0,
+  "bytes": 200704.0,
+  "enc_ms_a6000": 0.2076891640899703
+ },
+ {
+  "model": "vgg",
+  "cut": "cut4_pool4",
+  "codec": "int8",
+  "top1": 0.79,
+  "agree_fp32": 1.0,
+  "bytes": 100352.0,
+  "enc_ms_a6000": 0.15614083677064627
+ },
+ {
+  "model": "vgg",
+  "cut": "cut4_pool4",
+  "codec": "int8z",
+  "top1": 0.79,
+  "agree_fp32": 1.0,
+  "bytes": 13998.075,
+  "enc_ms_a6000": 0.5231620345148258
+ },
+ {
+  "model": "vgg",
+  "cut": "cut5_pool5",
+  "codec": "fp32",
+  "top1": 0.79,
+  "agree_fp32": 1.0,
+  "bytes": 100352.0,
+  "enc_ms_a6000": 0.018887354526668787
+ },
+ {
+  "model": "vgg",
+  "cut": "cut5_pool5",
+  "codec": "fp16",
+  "top1": 0.79,
+  "agree_fp32": 1.0,
+  "bytes": 50176.0,
+  "enc_ms_a6000": 0.07486335511202924
+ },
+ {
+  "model": "vgg",
+  "cut": "cut5_pool5",
+  "codec": "int8",
+  "top1": 0.79,
+  "agree_fp32": 1.0,
+  "bytes": 25088.0,
+  "enc_ms_a6000": 0.07189539493992925
+ },
+ {
+  "model": "vgg",
+  "cut": "cut5_pool5",
+  "codec": "int8z",
+  "top1": 0.79,
+  "agree_fp32": 1.0,
+  "bytes": 6259.375,
+  "enc_ms_a6000": 0.23901602980913594
+ },
+ {
+  "model": "deits",
+  "cut": "cut1_embed",
+  "codec": "fp32",
+  "top1": 0.84,
+  "agree_fp32": 1.0,
+  "bytes": 302592.0,
+  "enc_ms_a6000": 0.04099127865629271
+ },
+ {
+  "model": "deits",
+  "cut": "cut1_embed",
+  "codec": "fp16",
+  "top1": 0.84,
+  "agree_fp32": 1.0,
+  "bytes": 151296.0,
+  "enc_ms_a6000": 0.18027907412033528
+ },
+ {
+  "model": "deits",
+  "cut": "cut1_embed",
+  "codec": "int8",
+  "top1": 0.86,
+  "agree_fp32": 0.98,
+  "bytes": 75648.0,
+  "enc_ms_a6000": 0.16055220025009476
+ },
+ {
+  "model": "deits",
+  "cut": "cut1_embed",
+  "codec": "int8z",
+  "top1": 0.86,
+  "agree_fp32": 0.98,
+  "bytes": 55394.32,
+  "enc_ms_a6000": 1.2704934146313462
+ },
+ {
+  "model": "deits",
+  "cut": "cut2_b3",
+  "codec": "fp32",
+  "top1": 0.84,
+  "agree_fp32": 1.0,
+  "bytes": 302592.0,
+  "enc_ms_a6000": 0.027120455051772296
+ },
+ {
+  "model": "deits",
+  "cut": "cut2_b3",
+  "codec": "fp16",
+  "top1": 0.84,
+  "agree_fp32": 1.0,
+  "bytes": 151296.0,
+  "enc_ms_a6000": 0.14843996526906267
+ },
+ {
+  "model": "deits",
+  "cut": "cut2_b3",
+  "codec": "int8",
+  "top1": 0.84,
+  "agree_fp32": 0.995,
+  "bytes": 75648.0,
+  "enc_ms_a6000": 0.1169346398091875
+ },
+ {
+  "model": "deits",
+  "cut": "cut2_b3",
+  "codec": "int8z",
+  "top1": 0.84,
+  "agree_fp32": 0.995,
+  "bytes": 49192.825,
+  "enc_ms_a6000": 0.9568271657917649
+ },
+ {
+  "model": "deits",
+  "cut": "cut3_b6",
+  "codec": "fp32",
+  "top1": 0.84,
+  "agree_fp32": 1.0,
+  "bytes": 302592.0,
+  "enc_ms_a6000": 0.036240944027667865
+ },
+ {
+  "model": "deits",
+  "cut": "cut3_b6",
+  "codec": "fp16",
+  "top1": 0.84,
+  "agree_fp32": 1.0,
+  "bytes": 151296.0,
+  "enc_ms_a6000": 0.14906825424986891
+ },
+ {
+  "model": "deits",
+  "cut": "cut3_b6",
+  "codec": "int8",
+  "top1": 0.85,
+  "agree_fp32": 0.97,
+  "bytes": 75648.0,
+  "enc_ms_a6000": 0.13298235484398901
+ },
+ {
+  "model": "deits",
+  "cut": "cut3_b6",
+  "codec": "int8z",
+  "top1": 0.85,
+  "agree_fp32": 0.97,
+  "bytes": 39155.69,
+  "enc_ms_a6000": 0.7878102098766249
+ },
+ {
+  "model": "deits",
+  "cut": "cut4_b9",
+  "codec": "fp32",
+  "top1": 0.84,
+  "agree_fp32": 1.0,
+  "bytes": 302592.0,
+  "enc_ms_a6000": 0.037321300187613815
+ },
+ {
+  "model": "deits",
+  "cut": "cut4_b9",
+  "codec": "fp16",
+  "top1": 0.84,
+  "agree_fp32": 1.0,
+  "bytes": 151296.0,
+  "enc_ms_a6000": 0.14284453995060176
+ },
+ {
+  "model": "deits",
+  "cut": "cut4_b9",
+  "codec": "int8",
+  "top1": 0.855,
+  "agree_fp32": 0.985,
+  "bytes": 75648.0,
+  "enc_ms_a6000": 0.12217860494274646
+ },
+ {
+  "model": "deits",
+  "cut": "cut4_b9",
+  "codec": "int8z",
+  "top1": 0.855,
+  "agree_fp32": 0.985,
+  "bytes": 42512.555,
+  "enc_ms_a6000": 0.8097441792779136
+ },
+ {
+  "model": "deits",
+  "cut": "cut5_b12",
+  "codec": "fp32",
+  "top1": 0.84,
+  "agree_fp32": 1.0,
+  "bytes": 302592.0,
+  "enc_ms_a6000": 0.03726818991708569
+ },
+ {
+  "model": "deits",
+  "cut": "cut5_b12",
+  "codec": "fp16",
+  "top1": 0.84,
+  "agree_fp32": 1.0,
+  "bytes": 151296.0,
+  "enc_ms_a6000": 0.13922368540079333
+ },
+ {
+  "model": "deits",
+  "cut": "cut5_b12",
+  "codec": "int8",
+  "top1": 0.835,
+  "agree_fp32": 0.985,
+  "bytes": 75648.0,
+  "enc_ms_a6000": 0.10302942071575671
+ },
+ {
+  "model": "deits",
+  "cut": "cut5_b12",
+  "codec": "int8z",
+  "top1": 0.835,
+  "agree_fp32": 0.985,
+  "bytes": 45108.51,
+  "enc_ms_a6000": 0.8927860551921185
+ },
+ {
+  "model": "deits",
+  "cut": "cut6_cls",
+  "codec": "fp32",
+  "top1": 0.84,
+  "agree_fp32": 1.0,
+  "bytes": 1536.0,
+  "enc_ms_a6000": 0.014086530427448452
+ },
+ {
+  "model": "deits",
+  "cut": "cut6_cls",
+  "codec": "fp16",
+  "top1": 0.84,
+  "agree_fp32": 1.0,
+  "bytes": 768.0,
+  "enc_ms_a6000": 0.00961250945692882
+ },
+ {
+  "model": "deits",
+  "cut": "cut6_cls",
+  "codec": "int8",
+  "top1": 0.84,
+  "agree_fp32": 1.0,
+  "bytes": 384.0,
+  "enc_ms_a6000": 0.0230202944658231
+ },
+ {
+  "model": "deits",
+  "cut": "cut6_cls",
+  "codec": "int8z",
+  "top1": 0.84,
+  "agree_fp32": 1.0,
+  "bytes": 394.99,
+  "enc_ms_a6000": 0.04941848339512944
+ }
+]

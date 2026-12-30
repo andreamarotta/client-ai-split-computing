@@ -1,0 +1,25 @@
+crossover G* [GFLOPs] above which offloading the whole model (cut0) beats local; client J/GFLOP in brackets
+
+view incr (local = client only)
+srv  band   | Celeron N5105            | Pi 4                     | Jetson Orin Nano         | AI PC 288V (NPU)        
+rtx4090 native |        2  (234.5 mJ/GF)  |        2  (287.4 mJ/GF)  |     none  (4.1 mJ/GF)    |     none  (4.5 mJ/GF)   
+rtx4090 20M    |       52  (234.5 mJ/GF)  |       39  (287.4 mJ/GF)  |     none  (4.1 mJ/GF)    |     none  (4.5 mJ/GF)   
+rtx4090 5M     |      206  (234.5 mJ/GF)  |      157  (287.4 mJ/GF)  |     none  (4.1 mJ/GF)    |     none  (4.5 mJ/GF)   
+rtx4090 1M     |     1030  (234.5 mJ/GF)  |      786  (287.4 mJ/GF)  |     none  (4.1 mJ/GF)    |     none  (4.5 mJ/GF)   
+a6000  native |        3  (234.5 mJ/GF)  |        2  (287.4 mJ/GF)  |     none  (4.1 mJ/GF)    |     none  (4.5 mJ/GF)   
+a6000  20M    |       78  (234.5 mJ/GF)  |       60  (287.4 mJ/GF)  |     none  (4.1 mJ/GF)    |     none  (4.5 mJ/GF)   
+a6000  5M     |      313  (234.5 mJ/GF)  |      239  (287.4 mJ/GF)  |     none  (4.1 mJ/GF)    |     none  (4.5 mJ/GF)   
+a6000  1M     |     1566  (234.5 mJ/GF)  |     1193  (287.4 mJ/GF)  |     none  (4.1 mJ/GF)    |     none  (4.5 mJ/GF)   
+
+view sys0 (local also pays the server idle power)
+srv  band   | Celeron N5105            | Pi 4                     | Jetson Orin Nano         | AI PC 288V (NPU)        
+rtx4090 native |        0  (1490.3 mJ/GF) |        0  (3448.5 mJ/GF) |       59  (18.5 mJ/GF)   |       88  (15.8 mJ/GF)  
+rtx4090 20M    |        8  (1490.3 mJ/GF) |        3  (3448.5 mJ/GF) |     1541  (18.5 mJ/GF)   |     none  (15.8 mJ/GF)  
+rtx4090 5M     |       31  (1490.3 mJ/GF) |       13  (3448.5 mJ/GF) |     none  (18.5 mJ/GF)   |     none  (15.8 mJ/GF)  
+rtx4090 1M     |      156  (1490.3 mJ/GF) |       63  (3448.5 mJ/GF) |     none  (18.5 mJ/GF)   |     none  (15.8 mJ/GF)  
+a6000  native |        0  (1369.8 mJ/GF) |        0  (3145.3 mJ/GF) |     none  (17.1 mJ/GF)   |     none  (14.7 mJ/GF)  
+a6000  20M    |       12  (1369.8 mJ/GF) |        5  (3145.3 mJ/GF) |     none  (17.1 mJ/GF)   |     none  (14.7 mJ/GF)  
+a6000  5M     |       48  (1369.8 mJ/GF) |       20  (3145.3 mJ/GF) |     none  (17.1 mJ/GF)   |     none  (14.7 mJ/GF)  
+a6000  1M     |      239  (1369.8 mJ/GF) |       98  (3145.3 mJ/GF) |     none  (17.1 mJ/GF)   |     none  (14.7 mJ/GF)  
+server rtx4090: e 11 mJ/GFLOP + a -0.01 ms/GFLOP, dP 48 W, idle 66 W
+server a6000: e 28 mJ/GFLOP + a 0.03 ms/GFLOP, dP 70 W, idle 60 W

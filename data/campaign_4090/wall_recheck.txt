@@ -1,0 +1,3 @@
+raw / sampled wall energy over 177 windows of 8 s: median 0.970, p5 0.944, p95 1.007, range 0.922-1.030
+rate_r50_cut0.json               n=15  total P=106.6 W e=150 mJ | sampled P=108.9 W e=179 mJ
+rate_r50_cut6.json               n=18  total P=106.3 W e=3 mJ | sampled P=109.0 W e=5 mJ

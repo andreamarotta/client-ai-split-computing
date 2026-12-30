@@ -1,0 +1,104 @@
+ref20 (20 clients) reproduces policy_sim.json: max relative difference 0.00e+00
+
+== ResNet-50 (96 scenarios)
+  [all] load-aware / offline optimum:      max 1.199, median 1.000, within 1%: 75/96, within 10%: 80/96
+  [all] load-aware / best fixed policy:    max 1.199, median 1.000, within 1%: 77/96, within 10%: 83/96
+  [all] best fixed / offline optimum:      max 1.161, median 1.000, within 1%: 81/96, within 10%: 93/96
+  [all] PREDICTED profiles: rule / optimum: max 1.532, median 1.000, within 1%: 72/96, within 10%: 78/96
+  [all] predicted-profile rule / measured-profile rule: max 1.389, median 1.000, within 1%: 85/96, within 10%: 85/96
+  [poisson] load-aware / offline optimum:      max 1.168, median 1.000, within 1%: 45/48, within 10%: 47/48
+  [poisson] load-aware / best fixed policy:    max 1.168, median 1.000, within 1%: 46/48, within 10%: 47/48
+  [poisson] best fixed / offline optimum:      max 1.161, median 1.000, within 1%: 40/48, within 10%: 46/48
+  [poisson] PREDICTED profiles: rule / optimum: max 1.392, median 1.000, within 1%: 39/48, within 10%: 41/48
+  [poisson] predicted-profile rule / measured-profile rule: max 1.389, median 1.000, within 1%: 41/48, within 10%: 41/48
+  [bursty] load-aware / offline optimum:      max 1.199, median 1.000, within 1%: 30/48, within 10%: 33/48
+  [bursty] load-aware / best fixed policy:    max 1.199, median 1.000, within 1%: 31/48, within 10%: 36/48
+  [bursty] best fixed / offline optimum:      max 1.141, median 1.000, within 1%: 41/48, within 10%: 47/48
+  [bursty] PREDICTED profiles: rule / optimum: max 1.532, median 1.000, within 1%: 33/48, within 10%: 37/48
+  [bursty] predicted-profile rule / measured-profile rule: max 1.284, median 1.000, within 1%: 44/48, within 10%: 44/48
+  saving of the rule vs always-local: Poisson 250 req/s 32-60 %; bursty 60 req/s 8-40 %; top rate of every family 8-60 % (predicted profiles -6-60 %)
+     a6000/bursty/gigabit 60 req/s: local 0.633, rule 0.562, optimum 0.502, best fixed 0.503, saving 11 %, offloaded 35 %
+     a6000/bursty/mixed 60 req/s: local 0.634, rule 0.581, optimum 0.521, best fixed 0.595, saving 8 %, offloaded 35 %
+     a6000/poisson/gigabit 250 req/s: local 0.632, rule 0.411, optimum 0.410, best fixed 0.410, saving 35 %, offloaded 50 %
+     a6000/poisson/mixed 250 req/s: local 0.632, rule 0.429, optimum 0.428, best fixed 0.498, saving 32 %, offloaded 50 %
+     rtx4090/bursty/gigabit 60 req/s: local 0.647, rule 0.388, optimum 0.324, best fixed 0.324, saving 40 %, offloaded 41 %
+     rtx4090/bursty/mixed 60 req/s: local 0.648, rule 0.402, optimum 0.337, best fixed 0.348, saving 38 %, offloaded 41 %
+     rtx4090/poisson/gigabit 250 req/s: local 0.646, rule 0.261, optimum 0.260, best fixed 0.260, saving 60 %, offloaded 50 %
+     rtx4090/poisson/mixed 250 req/s: local 0.646, rule 0.273, optimum 0.272, best fixed 0.278, saving 58 %, offloaded 50 %
+  crossover: lowest rate at which the optimum offloads more than 1 %%: a6000/bursty/gigabit 50; a6000/bursty/mixed 50; a6000/poisson/gigabit 150; a6000/poisson/mixed 150; rtx4090/bursty/gigabit 30; rtx4090/bursty/mixed 30; rtx4090/poisson/gigabit 100; rtx4090/poisson/mixed 100
+  worst rule/optimum cases: rtx4090/bursty/gigabit 60: 1.199; rtx4090/bursty/mixed 60: 1.193; rtx4090/bursty/gigabit 50: 1.183; rtx4090/bursty/mixed 50: 1.178; rtx4090/poisson/gigabit 80: 1.168; rtx4090/bursty/gigabit 20: 1.162; rtx4090/bursty/gigabit 40: 1.155; rtx4090/bursty/mixed 40: 1.153
+  worst rule/best-fixed cases: rtx4090/bursty/gigabit 60: 1.199; rtx4090/bursty/gigabit 50: 1.182; rtx4090/poisson/gigabit 80: 1.168; rtx4090/bursty/gigabit 20: 1.162; rtx4090/bursty/mixed 60: 1.154; rtx4090/bursty/gigabit 40: 1.152; rtx4090/bursty/mixed 50: 1.143; a6000/bursty/mixed 40: 1.141
+  offloaded share at 0.02 req/s: client-only 72-100 %, load-oblivious 9-56 %
+  feasibility (max over scenarios): peak per-client rate 0.250 req/s; busiest client utilization: always-local 0.09, rule 0.25, client-only 0.66; peak ingress 606 Mb/s; peak offloaded rate 125 req/s
+  at 250 req/s: load-aware saves 32-60 % vs always-local (measured profiles), 18-60 % (predicted profiles); always-local / optimum up to 2.49
+  at 0.02 req/s: client-only 498-976 J, load-oblivious 70-575 J, local 0.52-0.73 J per request
+    worst predicted-profile case rtx4090/poisson/mixed 125 req/s: rule(pred) 0.647, rule(meas) 0.466, local 0.647, optimum 0.465, offloaded 0 % vs 50 %
+    worst predicted-profile case rtx4090/poisson/mixed 250 req/s: rule(pred) 0.378, rule(meas) 0.273, local 0.646, optimum 0.272, offloaded 41 % vs 50 %
+    worst predicted-profile case rtx4090/poisson/mixed 200 req/s: rule(pred) 0.426, rule(meas) 0.322, local 0.647, optimum 0.320, offloaded 41 % vs 50 %
+    worst predicted-profile case rtx4090/bursty/mixed 60 req/s: rule(pred) 0.516, rule(meas) 0.402, local 0.648, optimum 0.337, offloaded 29 % vs 41 %
+  stationary analysis (offload all candidates iff lam_c*s > dP*(1-exp(-lam_c*tail))) / offline optimum, Poisson scenarios: min 0.957, max 1.190
+  stationary condition agrees with the optimum on whether to offload in 48 of 48 Poisson scenarios
+  mean cycle time [ms] at the top rate: a6000/bursty/gigabit local 130, rule 42, optimum 6; a6000/bursty/mixed local 130, rule 194, optimum 221; a6000/poisson/gigabit local 130, rule 5, optimum 5; a6000/poisson/mixed local 130, rule 223, optimum 223; rtx4090/bursty/gigabit local 127, rule 27, optimum 6; rtx4090/bursty/mixed local 128, rule 206, optimum 222; rtx4090/poisson/gigabit local 127, rule 6, optimum 6; rtx4090/poisson/mixed local 127, rule 223, optimum 223
+
+== seven classification models, one per client at random (96 scenarios)
+  [all] load-aware / offline optimum:      max 1.237, median 1.001, within 1%: 68/96, within 10%: 73/96
+  [all] load-aware / best fixed policy:    max 1.237, median 1.000, within 1%: 72/96, within 10%: 87/96
+  [all] best fixed / offline optimum:      max 1.267, median 1.000, within 1%: 53/96, within 10%: 85/96
+  [all] PREDICTED profiles: rule / optimum: max 1.513, median 1.000, within 1%: 56/96, within 10%: 64/96
+  [all] predicted-profile rule / measured-profile rule: max 1.354, median 1.000, within 1%: 68/96, within 10%: 79/96
+  [poisson] load-aware / offline optimum:      max 1.130, median 1.001, within 1%: 44/48, within 10%: 47/48
+  [poisson] load-aware / best fixed policy:    max 1.092, median 1.000, within 1%: 45/48, within 10%: 48/48
+  [poisson] best fixed / offline optimum:      max 1.267, median 1.012, within 1%: 24/48, within 10%: 43/48
+  [poisson] PREDICTED profiles: rule / optimum: max 1.359, median 1.003, within 1%: 30/48, within 10%: 37/48
+  [poisson] predicted-profile rule / measured-profile rule: max 1.354, median 1.000, within 1%: 34/48, within 10%: 38/48
+  [bursty] load-aware / offline optimum:      max 1.237, median 1.042, within 1%: 24/48, within 10%: 26/48
+  [bursty] load-aware / best fixed policy:    max 1.237, median 1.000, within 1%: 27/48, within 10%: 39/48
+  [bursty] best fixed / offline optimum:      max 1.243, median 1.000, within 1%: 29/48, within 10%: 42/48
+  [bursty] PREDICTED profiles: rule / optimum: max 1.513, median 1.000, within 1%: 26/48, within 10%: 27/48
+  [bursty] predicted-profile rule / measured-profile rule: max 1.253, median 1.000, within 1%: 34/48, within 10%: 41/48
+  saving of the rule vs always-local: Poisson 250 req/s 48-69 %; bursty 60 req/s 28-55 %; top rate of every family 28-69 % (predicted profiles 19-69 %)
+     a6000/bursty/gigabit 60 req/s: local 0.934, rule 0.646, optimum 0.559, best fixed 0.592, saving 31 %, offloaded 43 %
+     a6000/bursty/mixed 60 req/s: local 0.931, rule 0.666, optimum 0.578, best fixed 0.719, saving 28 %, offloaded 33 %
+     a6000/poisson/gigabit 250 req/s: local 0.929, rule 0.467, optimum 0.466, best fixed 0.499, saving 50 %, offloaded 53 %
+     a6000/poisson/mixed 250 req/s: local 0.928, rule 0.485, optimum 0.483, best fixed 0.612, saving 48 %, offloaded 41 %
+     rtx4090/bursty/gigabit 60 req/s: local 0.948, rule 0.427, optimum 0.351, best fixed 0.372, saving 55 %, offloaded 45 %
+     rtx4090/bursty/mixed 60 req/s: local 0.944, rule 0.442, optimum 0.366, best fixed 0.412, saving 53 %, offloaded 38 %
+     rtx4090/poisson/gigabit 250 req/s: local 0.943, rule 0.288, optimum 0.287, best fixed 0.308, saving 69 %, offloaded 51 %
+     rtx4090/poisson/mixed 250 req/s: local 0.942, rule 0.302, optimum 0.301, best fixed 0.332, saving 68 %, offloaded 43 %
+  crossover: lowest rate at which the optimum offloads more than 1 %%: a6000/bursty/gigabit 30; a6000/bursty/mixed 30; a6000/poisson/gigabit 100; a6000/poisson/mixed 100; rtx4090/bursty/gigabit 20; rtx4090/bursty/mixed 20; rtx4090/poisson/gigabit 60; rtx4090/poisson/mixed 60
+  worst rule/optimum cases: rtx4090/bursty/mixed 15: 1.237; rtx4090/bursty/gigabit 15: 1.218; rtx4090/bursty/gigabit 60: 1.216; rtx4090/bursty/gigabit 50: 1.211; rtx4090/bursty/mixed 60: 1.207; rtx4090/bursty/mixed 50: 1.204; rtx4090/bursty/gigabit 40: 1.198; rtx4090/bursty/mixed 40: 1.194
+  worst rule/best-fixed cases: rtx4090/bursty/mixed 15: 1.237; rtx4090/bursty/gigabit 15: 1.218; a6000/bursty/mixed 25: 1.192; a6000/bursty/gigabit 25: 1.187; rtx4090/bursty/gigabit 50: 1.150; rtx4090/bursty/gigabit 40: 1.147; rtx4090/bursty/gigabit 60: 1.146; rtx4090/bursty/gigabit 30: 1.126
+  offloaded share at 0.02 req/s: client-only 81-94 %, load-oblivious 7-44 %
+  feasibility (max over scenarios): peak per-client rate 0.250 req/s; busiest client utilization: always-local 0.42, rule 0.25, client-only 1.34; peak ingress 552 Mb/s; peak offloaded rate 135 req/s
+  at 250 req/s: load-aware saves 48-69 % vs always-local (measured profiles), 38-69 % (predicted profiles); always-local / optimum up to 3.29
+  at 0.02 req/s: client-only 550-911 J, load-oblivious 66-385 J, local 0.61-1.14 J per request
+    worst predicted-profile case rtx4090/poisson/mixed 250 req/s: rule(pred) 0.409, rule(meas) 0.302, local 0.942, optimum 0.301, offloaded 42 % vs 43 %
+    worst predicted-profile case a6000/poisson/mixed 125 req/s: rule(pred) 1.025, rule(meas) 0.766, local 0.929, optimum 0.765, offloaded 21 % vs 41 %
+    worst predicted-profile case rtx4090/poisson/mixed 200 req/s: rule(pred) 0.457, rule(meas) 0.350, local 0.941, optimum 0.349, offloaded 42 % vs 43 %
+    worst predicted-profile case rtx4090/bursty/mixed 60 req/s: rule(pred) 0.554, rule(meas) 0.442, local 0.944, optimum 0.366, offloaded 35 % vs 38 %
+  stationary analysis (offload all candidates iff lam_c*s > dP*(1-exp(-lam_c*tail))) / offline optimum, Poisson scenarios: min 0.968, max 1.345
+  stationary condition agrees with the optimum on whether to offload in 48 of 48 Poisson scenarios
+  mean cycle time [ms] at the top rate: a6000/bursty/gigabit local 191, rule 42, optimum 6; a6000/bursty/mixed local 190, rule 160, optimum 152; a6000/poisson/gigabit local 190, rule 6, optimum 5; a6000/poisson/mixed local 190, rule 152, optimum 152; rtx4090/bursty/gigabit local 188, rule 28, optimum 6; rtx4090/bursty/mixed local 188, rule 158, optimum 154; rtx4090/poisson/gigabit local 187, rule 7, optimum 6; rtx4090/poisson/mixed local 187, rule 154, optimum 154
+
+== savings window of the rule (ResNet-50; optimum and fixed policies do not depend on it)
+  window  1 s [poisson] rule / optimum: max 1.991, median 1.000, within 1%: 36/48, within 10%: 37/48 | rule / always-local: max 1.991
+  window  1 s [bursty] rule / optimum: max 2.048, median 1.008, within 1%: 28/48, within 10%: 36/48 | rule / always-local: max 2.048
+  window  5 s [poisson] rule / optimum: max 1.650, median 1.000, within 1%: 42/48, within 10%: 44/48 | rule / always-local: max 1.650
+  window  5 s [bursty] rule / optimum: max 1.719, median 1.000, within 1%: 28/48, within 10%: 44/48 | rule / always-local: max 1.719
+  window 10 s [poisson] rule / optimum: max 1.525, median 1.000, within 1%: 43/48, within 10%: 45/48 | rule / always-local: max 1.525
+  window 10 s [bursty] rule / optimum: max 1.492, median 1.000, within 1%: 30/48, within 10%: 44/48 | rule / always-local: max 1.492
+  window 15 s [poisson] rule / optimum: max 1.397, median 1.000, within 1%: 45/48, within 10%: 46/48 | rule / always-local: max 1.397
+  window 15 s [bursty] rule / optimum: max 1.331, median 1.000, within 1%: 30/48, within 10%: 44/48 | rule / always-local: max 1.331
+  window 30 s [poisson] rule / optimum: max 1.168, median 1.000, within 1%: 45/48, within 10%: 47/48 | rule / always-local: max 1.168
+  window 30 s [bursty] rule / optimum: max 1.199, median 1.000, within 1%: 30/48, within 10%: 33/48 | rule / always-local: max 1.162
+  window 60 s [poisson] rule / optimum: max 1.079, median 1.000, within 1%: 46/48, within 10%: 48/48 | rule / always-local: max 1.079
+  window 60 s [bursty] rule / optimum: max 1.404, median 1.000, within 1%: 32/48, within 10%: 32/48 | rule / always-local: max 1.175
+
+== hold time and hold power of the edge (ResNet-50)
+  hold 2 s               rule / optimum: max 1.233, median 1.000, within 1%: 75/96, within 10%: 85/96 | optimum starts offloading at [(25.0, 2), (40.0, 2), (150.0, 2)] req/s (min-max over scenarios 25-150) | at 250 req/s rule saves 32-60 % vs local; top rates 19-60 % | client-only at 0.02 req/s: 68-140 J
+  hold 4 s               rule / optimum: max 1.228, median 1.000, within 1%: 75/96, within 10%: 85/96 | optimum starts offloading at [(25.0, 2), (40.0, 2), (100.0, 2)] req/s (min-max over scenarios 25-150) | at 250 req/s rule saves 32-60 % vs local; top rates 18-60 % | client-only at 0.02 req/s: 134-274 J
+  hold 8 s               rule / optimum: max 1.218, median 1.000, within 1%: 75/96, within 10%: 85/96 | optimum starts offloading at [(25.0, 2), (40.0, 2), (100.0, 2)] req/s (min-max over scenarios 25-150) | at 250 req/s rule saves 32-60 % vs local; top rates 15-60 % | client-only at 0.02 req/s: 261-525 J
+  hold 16 s (measured)   rule / optimum: max 1.199, median 1.000, within 1%: 75/96, within 10%: 80/96 | optimum starts offloading at [(30.0, 2), (50.0, 2), (100.0, 2)] req/s (min-max over scenarios 30-150) | at 250 req/s rule saves 32-60 % vs local; top rates 8-60 % | client-only at 0.02 req/s: 498-976 J
+  hold 32 s              rule / optimum: max 1.316, median 1.000, within 1%: 75/96, within 10%: 77/96 | optimum starts offloading at [(40.0, 2), (60.0, 2), (100.0, 2)] req/s (min-max over scenarios 40-150) | at 250 req/s rule saves 32-60 % vs local; top rates -4-60 % | client-only at 0.02 req/s: 908-1726 J
+  hold power x0.5        rule / optimum: max 1.256, median 1.003, within 1%: 66/96, within 10%: 67/96 | optimum starts offloading at [(15.0, 2), (25.0, 2), (60.0, 2)] req/s (min-max over scenarios 15-80) | at 250 req/s rule saves 54-75 % vs local; top rates 39-75 % | client-only at 0.02 req/s: 249-488 J
+  hold power x2          rule / optimum: max 1.134, median 1.000, within 1%: 91/96, within 10%: 92/96 | optimum starts offloading at [(60.0, 2), (200.0, 2)] req/s (min-max over scenarios 60-200) | at 250 req/s rule saves 0-30 % vs local; top rates -1-30 % | client-only at 0.02 req/s: 995-1952 J

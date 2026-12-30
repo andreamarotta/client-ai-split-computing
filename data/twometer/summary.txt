@@ -1,0 +1,11 @@
+== data/twometer/tm_celeron_rtx4090.json  client=minipc backend=ort server=192.0.2.2 shape=client
+idle: client wall 3.67 W | server wall 57.93 W, server sensors 14.5 W
+bw      place       ms/inf | cl wall J cl sens J   cl W | srv wall J srv sens J  srv W | sys wall J sys sens J
+native  local        144.9 |     1.829     1.396   12.8 |    13.268     7.170   91.5 |     1.829     1.396
+native  cut0          11.3 |     0.071     0.048    6.3 |     1.424     0.887  127.4 |     1.495     0.934
+native  cut6_gap     144.7 |     1.844     1.441   12.7 |    16.368     9.499  113.1 |    18.212    10.940
+20M     cut0         251.8 |     0.972     0.558    3.9 |    28.665    16.702  113.9 |    29.637    17.265
+20M     cut6_gap     144.7 |     1.857     1.442   12.8 |    16.361     9.549  113.0 |    18.201    10.991
+5M      cut0        1004.4 |     3.744     2.143    3.7 |   114.300    66.417  113.8 |   118.044    68.560
+5M      cut6_gap     144.9 |     1.840     1.443   12.7 |    16.591     9.553  114.4 |    18.472    10.996
+

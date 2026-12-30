@@ -1,0 +1,5 @@
+Winner per pair, sys view: rtx4090 -> a6000 (only cells that differ; ratio = best offload / local)
+b1   vgg      5M     Pi 4              rtx4090 OFF (0.96, cut0)  a6000 loc (1.16, cut0)
+b6   seg      native Jetson Orin Nano  rtx4090 loc (1.14, cut3_f12)  a6000 OFF (0.85, cut3_f12)
+b7   wb       1M     Celeron N5105     rtx4090 OFF (0.78, cut0)  a6000 loc (1.13, cut0)
+3 of 240 cells change winner

@@ -1,0 +1,9 @@
+Winner per pair, incr view: rtx4090 -> a6000 (only cells that differ; ratio = best offload / local)
+b4   effb0    native Pi 4              rtx4090 OFF (0.87, cut0)  a6000 loc (1.15, cut0)
+b5   yolov8n  native Pi 4              rtx4090 OFF (0.92, cut0)  a6000 loc (1.36, cut0)
+b7   wb       native Jetson Orin Nano  rtx4090 OFF (0.92, cut1_mel)  a6000 loc (1.39, cut1_mel)
+b7   wb       native AI PC 288V (NPU)  rtx4090 OFF (0.94, cut1_mel)  a6000 loc (1.52, cut1_mel)
+b7   wb       5M     Celeron N5105     rtx4090 OFF (0.66, cut0)  a6000 loc (1.09, cut0)
+b7   wb       5M     Pi 4              rtx4090 OFF (0.90, cut0)  a6000 loc (1.14, cut0)
+b9   vlm      5M     AI PC 288V (NPU)  rtx4090 OFF (0.76, offload)  a6000 loc (1.19, offload)
+7 of 240 cells change winner

@@ -1,0 +1,5 @@
+4a5c6b7d5c1989ac14a22e05869966aa  mmproj-SmolVLM-500M-Instruct-Q8_0.gguf
+a24e22d4ea0d9a6b3efd57936ecb127b  qwen2.5-0.5b-instruct-q4_k_m.gguf
+a49598f88d6157e900ae2aac730873c9  qwen2.5-0.5b-instruct-q8_0.gguf
+8e5111fdbc5c150920d368ff802c4b5a  qwen2.5-1.5b-instruct-q4_k_m.gguf
+09623da3970ee0ada51d6139aeaf8659  SmolVLM-500M-Instruct-Q8_0.gguf
